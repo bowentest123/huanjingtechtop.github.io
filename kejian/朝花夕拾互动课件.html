@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>朝花夕拾 · 互动课件</title>
+<style>
+:root{
+  --paper:#f6f1e6;
+  --paper2:#fbf7ee;
+  --ink:#231f1a;
+  --ink2:#4a443b;
+  --ink3:#7b7266;
+  --red:#9c2b24;
+  --red2:#c0503f;
+  --blue:#2f4f63;
+  --gold:#8a6b2f;
+  --line:#ddd2bd;
+  --shadow:0 2px 10px rgba(60,45,25,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--paper)}
+body{
+  background:
+    radial-gradient(circle at 20% 10%, rgba(200,180,140,.10), transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(180,160,120,.09), transparent 45%),
+    var(--paper);
+  color:var(--ink);
+  font-family:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",STSong,SimSun,Georgia,serif;
+  font-size:16px;line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+::selection{background:rgba(156,43,36,.16)}
+
+/* ===== 顶部导航 ===== */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(246,241,230,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.head-in{max-width:1180px;margin:0 auto;padding:10px 22px;display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:10px;flex-shrink:0}
+.brand .seal{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;background:var(--red);color:#fff;border-radius:3px;
+  font-size:13px;letter-spacing:1px;line-height:1.1;text-align:center;
+  padding:2px;font-weight:600;
+}
+.brand h1{font-size:19px;letter-spacing:3px;font-weight:600}
+.brand .sub{font-size:12px;color:var(--ink3);letter-spacing:1px}
+nav{display:flex;gap:4px;flex-wrap:wrap;flex:1}
+nav a{
+  padding:6px 13px;font-size:14px;color:var(--ink2);border-radius:4px;
+  transition:.18s;white-space:nowrap;
+}
+nav a:hover{background:rgba(156,43,36,.08);color:var(--red)}
+nav a.on{background:var(--red);color:#fff}
+.progress-mini{font-size:12px;color:var(--ink3);white-space:nowrap}
+.progress-mini b{color:var(--red);font-weight:600}
+.head-right{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex-shrink:0}
+.copyright{font-size:11px;line-height:1.5;color:var(--ink3);opacity:.8;letter-spacing:.2px;text-align:right;white-space:nowrap}
+.copyright span{display:block}
+.copyright .xh{opacity:.9}
+
+/* ===== 版心 ===== */
+main{max-width:1180px;margin:0 auto;padding:34px 22px 90px}
+.page{display:none}
+.page.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== 首页 ===== */
+.hero{padding:26px 0 10px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+.hero h2{
+  font-size:64px;letter-spacing:14px;line-height:1.25;font-weight:600;
+  color:var(--ink);margin-bottom:8px;
+}
+.hero .pinyin{font-size:13px;letter-spacing:6px;color:var(--ink3);text-transform:uppercase;margin-bottom:22px}
+.hero .lead{font-size:17px;color:var(--ink2);max-width:560px;line-height:1.95}
+.hero .lead em{font-style:normal;color:var(--red);font-weight:600}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.tag{
+  padding:4px 12px;border:1px solid var(--line);border-radius:100px;
+  font-size:13px;color:var(--ink2);background:rgba(255,255,255,.4);
+}
+.hero-side{
+  background:var(--paper2);border:1px solid var(--line);border-radius:6px;
+  padding:24px 26px;box-shadow:var(--shadow);
+  border-top:3px solid var(--red);
+}
+.hero-side .label{font-size:12px;letter-spacing:3px;color:var(--ink3);margin-bottom:14px}
+.hero-side p{font-size:15px;color:var(--ink2);line-height:2.05}
+.hero-side .sig{text-align:right;margin-top:14px;color:var(--ink3);font-size:13px}
+
+.entry-title{display:flex;align-items:center;gap:14px;margin:56px 0 22px}
+.entry-title h3{font-size:20px;letter-spacing:2px;font-weight:600;white-space:nowrap}
+.entry-title .rule{height:1px;background:var(--line);flex:1}
+.entry-title .no{font-size:12px;color:var(--ink3);letter-spacing:2px}
+
+.entries{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.entry{
+  background:var(--paper2);border:1px solid var(--line);border-radius:6px;
+  padding:22px 20px 20px;text-align:left;transition:.22s;position:relative;overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.entry:hover{transform:translateY(-3px);border-color:var(--red2);box-shadow:0 8px 22px rgba(90,60,30,.14)}
+.entry .ico{font-size:22px;color:var(--red);display:block;margin-bottom:10px;font-weight:600}
+.entry h4{font-size:16px;letter-spacing:1px;margin-bottom:6px;font-weight:600}
+.entry p{font-size:13px;color:var(--ink3);line-height:1.75}
+.entry .go{position:absolute;right:16px;bottom:14px;font-size:12px;color:var(--red);opacity:0;transition:.2s}
+.entry:hover .go{opacity:1}
+
+.readbar{margin-top:54px;background:var(--paper2);border:1px dashed var(--line);border-radius:6px;padding:18px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.readbar span{font-size:13px;color:var(--ink3);white-space:nowrap}
+.bar{flex:1;min-width:160px;height:8px;background:#e7dfcd;border-radius:100px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--red2));width:0;transition:width .5s;border-radius:100px}
+.readbar b{font-size:14px;color:var(--red);white-space:nowrap}
+
+/* ===== 通用区块 ===== */
+.sect-h{display:flex;align-items:flex-end;gap:14px;margin:0 0 22px;padding-bottom:12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.sect-h h2{font-size:24px;letter-spacing:3px;font-weight:600}
+.sect-h .cap{font-size:13px;color:var(--ink3);padding-bottom:3px;letter-spacing:1px}
+.note{font-size:13px;color:var(--ink3);line-height:1.8}
+
+/* ===== 全景：时间轴 ===== */
+.timeline{position:relative;padding-left:0;margin:10px 0 40px}
+.tl-row{display:grid;grid-template-columns:64px 1fr;gap:0;position:relative}
+.tl-year{font-size:13px;color:var(--red);padding:12px 0;font-weight:600;letter-spacing:.5px;text-align:right;padding-right:16px;border-right:1px solid var(--line);position:relative;line-height:1.4}
+.tl-year small{display:block;font-size:10px;color:var(--ink3);font-weight:400;letter-spacing:1px}
+.tl-year::after{content:"";position:absolute;right:-5px;top:22px;width:9px;height:9px;border-radius:50%;background:var(--paper);border:2px solid var(--red)}
+.tl-body{padding:9px 0 9px 20px}
+.tl-card{
+  background:var(--paper2);border:1px solid var(--line);border-left:3px solid var(--red2);
+  border-radius:4px;padding:11px 16px;cursor:pointer;transition:.2s;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;
+}
+.tl-card:hover{background:#fff;transform:translateX(3px);box-shadow:var(--shadow)}
+.tl-card .t{font-size:15px;font-weight:600;letter-spacing:.5px}
+.tl-card .p{font-size:12px;color:var(--ink3)}
+.tl-card .k{font-size:12px;color:var(--red);margin-left:auto;white-space:nowrap}
+
+/* 地理 */
+.geo{background:var(--paper2);border:1px solid var(--line);border-radius:6px;padding:26px 22px;box-shadow:var(--shadow)}
+.geo-line{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;margin:16px 0 8px}
+.geo-line::before{content:"";position:absolute;left:6%;right:6%;top:31px;height:2px;background:linear-gradient(90deg,var(--red),var(--gold),var(--blue))}
+.geo-node{text-align:center;position:relative;z-index:2;padding:0 6px}
+.geo-dot{width:14px;height:14px;border-radius:50%;background:var(--red);margin:24px auto 12px;box-shadow:0 0 0 5px rgba(156,43,36,.12)}
+.geo-node:nth-child(2) .geo-dot{background:var(--gold);box-shadow:0 0 0 5px rgba(138,107,47,.12)}
+.geo-node:nth-child(3) .geo-dot{background:var(--blue);box-shadow:0 0 0 5px rgba(47,79,99,.12)}
+.geo-node:nth-child(4) .geo-dot{background:#5a5a5a;box-shadow:0 0 0 5px rgba(90,90,90,.12)}
+.geo-node h5{font-size:16px;letter-spacing:2px;margin-bottom:3px}
+.geo-node p{font-size:12px;color:var(--ink3);line-height:1.6}
+
+/* 情感曲线 */
+.mood{background:var(--paper2);border:1px solid var(--line);border-radius:6px;padding:22px;margin-top:22px}
+.mood svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:22px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--ink2)}
+.legend i{display:inline-block;width:14px;height:8px;border-radius:2px;margin-right:6px;vertical-align:middle}
+
+/* 路线 */
+.routes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.route{background:var(--paper2);border:1px solid var(--line);border-radius:6px;padding:20px;cursor:pointer;transition:.2s;box-shadow:var(--shadow)}
+.route:hover,.route.on{border-color:var(--red2);transform:translateY(-2px)}
+.route h4{font-size:16px;letter-spacing:1px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.route h4 i{width:8px;height:8px;background:var(--red);border-radius:50%;display:inline-block}
+.route p{font-size:13px;color:var(--ink3);line-height:1.8;min-height:72px}
+.route .cnt{font-size:12px;color:var(--red);margin-top:8px}
+.route-detail{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px 22px;display:none}
+.route-detail.on{display:block;animation:fade .3s}
+.route-detail ol{margin:0;padding-left:20px}
+.route-detail li{margin:6px 0;font-size:14px}
+.route-detail li b{color:var(--red);font-weight:600;margin-right:8px}
+.route-detail li span{color:var(--ink3);font-size:13px;margin-left:8px}
+
+/* ===== 精读 ===== */
+.read-wrap{display:grid;grid-template-columns:230px 1fr;gap:28px;align-items:start}
+.side{position:sticky;top:86px;background:var(--paper2);border:1px solid var(--line);border-radius:6px;overflow:hidden;box-shadow:var(--shadow)}
+.side-h{padding:12px 16px;font-size:12px;letter-spacing:2px;color:var(--ink3);border-bottom:1px solid var(--line);background:rgba(255,255,255,.35)}
+.side ul{list-style:none}
+.side li{padding:9px 16px;font-size:14px;cursor:pointer;border-bottom:1px solid rgba(221,210,189,.5);display:flex;align-items:center;gap:8px;transition:.16s;color:var(--ink2)}
+.side li:hover{background:rgba(156,43,36,.06);color:var(--red)}
+.side li.on{background:var(--red);color:#fff}
+.side li.on .num{color:rgba(255,255,255,.8)}
+.side li .num{font-size:11px;color:var(--ink3);width:18px;flex-shrink:0}
+.side li .dot{margin-left:auto;width:6px;height:6px;border-radius:50%;background:transparent}
+.side li.done .dot{background:#4a7c59}
+.side li.on.done .dot{background:#cfe6d3}
+.side-foot{padding:12px 16px;font-size:12px;color:var(--ink3);display:flex;align-items:center;gap:8px}
+.side-foot .bar{height:6px}
+
+.ch-head{margin-bottom:20px}
+.ch-kicker{font-size:12px;letter-spacing:3px;color:var(--red);margin-bottom:8px}
+.ch-title{font-size:34px;letter-spacing:3px;font-weight:600;line-height:1.3;margin-bottom:10px}
+.ch-meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.chip{font-size:12px;padding:3px 10px;border:1px solid var(--line);border-radius:3px;color:var(--ink3);background:rgba(255,255,255,.5)}
+.chip.hot{color:var(--red);border-color:rgba(156,43,36,.3);background:rgba(156,43,36,.05)}
+.ch-oneline{
+  background:linear-gradient(90deg,rgba(156,43,36,.07),rgba(156,43,36,0));
+  border-left:3px solid var(--red);padding:12px 16px;font-size:15px;color:var(--ink2);
+  border-radius:0 4px 4px 0;line-height:1.9;
+}
+.ch-oneline b{color:var(--red)}
+
+.panel{background:var(--paper2);border:1px solid var(--line);border-radius:6px;padding:22px 24px;margin-top:20px;box-shadow:var(--shadow)}
+.panel h4{font-size:15px;letter-spacing:2px;margin-bottom:14px;display:flex;align-items:center;gap:10px;color:var(--ink)}
+.panel h4::before{content:"";width:3px;height:14px;background:var(--red);display:inline-block;border-radius:2px}
+.panel p{font-size:14.5px;color:var(--ink2);line-height:2;text-align:justify}
+.panel .quote{font-size:15px;color:var(--ink);border-left:2px solid var(--gold);padding:2px 0 2px 14px;margin:12px 0;line-height:2.05}
+.panel .quote .src{display:block;font-size:12px;color:var(--ink3);margin-top:4px;text-align:right}
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;padding:10px 0 10px 38px;position:relative;border-bottom:1px dashed rgba(221,210,189,.7);font-size:14.5px;color:var(--ink2)}
+.steps li:last-child{border-bottom:none}
+.steps li::before{
+  content:counter(s);position:absolute;left:0;top:10px;width:24px;height:24px;
+  background:rgba(156,43,36,.08);color:var(--red);border:1px solid rgba(156,43,36,.25);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;
+}
+.person-row{display:flex;gap:10px;flex-wrap:wrap}
+.person-pill{
+  padding:8px 14px;border:1px solid var(--line);border-radius:100px;font-size:13px;
+  background:#fff;display:flex;align-items:center;gap:8px;cursor:pointer;transition:.18s;
+}
+.person-pill:hover{border-color:var(--red2);color:var(--red)}
+.person-pill b{font-weight:600}
+.person-pill span{color:var(--ink3);font-size:12px}
+.themes{display:flex;gap:8px;flex-wrap:wrap}
+.theme-tag{padding:4px 12px;background:rgba(47,79,99,.07);color:var(--blue);font-size:13px;border-radius:3px}
+.teach{font-size:13.5px;color:var(--ink2);background:rgba(138,107,47,.07);border:1px dashed rgba(138,107,47,.35);border-radius:4px;padding:12px 16px;line-height:1.95}
+.think li{padding:8px 0;font-size:14.5px;color:var(--ink2);border-bottom:1px dashed rgba(221,210,189,.6);display:flex;gap:10px}
+.think li:last-child{border-bottom:none}
+.think li i{color:var(--red);font-style:normal;font-weight:600;flex-shrink:0}
+.ch-nav{display:flex;justify-content:space-between;gap:12px;margin-top:26px}
+.btn{
+  padding:10px 20px;border:1px solid var(--line);border-radius:4px;font-size:14px;
+  background:var(--paper2);color:var(--ink2);transition:.18s;display:inline-flex;align-items:center;gap:8px;
+}
+.btn:hover{border-color:var(--red);color:var(--red)}
+.btn.primary{background:var(--red);color:#fff;border-color:var(--red)}
+.btn.primary:hover{background:#8a241e;color:#fff}
+.btn.ghost{border-style:dashed}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* ===== 人物 ===== */
+.graph-box{background:var(--paper2);border:1px solid var(--line);border-radius:6px;padding:18px;box-shadow:var(--shadow);overflow:hidden}
+.graph-box svg{width:100%;height:auto;display:block}
+.graph-tip{font-size:12px;color:var(--ink3);margin-top:10px;text-align:center}
+.persons{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.pcard{background:var(--paper2);border:1px solid var(--line);border-radius:6px;padding:20px;box-shadow:var(--shadow);transition:.2s;cursor:pointer}
+.pcard:hover{transform:translateY(-2px);border-color:var(--red2)}
+.pcard .top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.avatar{
+  width:44px;height:44px;border-radius:50%;background:rgba(156,43,36,.08);color:var(--red);
+  display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;border:1px solid rgba(156,43,36,.2);
+}
+.pcard h5{font-size:17px;letter-spacing:1px;font-weight:600}
+.pcard .role{font-size:12px;color:var(--ink3)}
+.pcard .attr{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.attr-t{font-size:12px;padding:2px 8px;background:rgba(47,79,99,.07);color:var(--blue);border-radius:2px}
+.pcard p{font-size:13px;color:var(--ink2);line-height:1.85}
+.pcard .rel{font-size:12px;color:var(--red);margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+
+/* ===== 意象 ===== */
+.objs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.flip{perspective:900px;height:230px;cursor:pointer}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.face{
+  position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:6px;
+  background:var(--paper2);box-shadow:var(--shadow);padding:22px;display:flex;flex-direction:column;justify-content:center;
+}
+.face.back{transform:rotateY(180deg);background:#fff;border-color:rgba(156,43,36,.25)}
+.face .big{font-size:30px;color:var(--red);margin-bottom:10px;font-weight:600;letter-spacing:2px}
+.face h5{font-size:16px;letter-spacing:1px;margin-bottom:6px}
+.face .from{font-size:12px;color:var(--ink3)}
+.face p{font-size:13px;line-height:1.85;color:var(--ink2)}
+.face .hint{font-size:11px;color:var(--ink3);margin-top:12px;letter-spacing:1px}
+
+/* ===== 闯关 ===== */
+.game-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.game-tabs button{padding:8px 18px;border:1px solid var(--line);border-radius:100px;font-size:14px;background:var(--paper2);color:var(--ink2)}
+.game-tabs button.on{background:var(--red);color:#fff;border-color:var(--red)}
+.game{display:none}
+.game.on{display:block;animation:fade .3s}
+.game-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.game-head h3{font-size:18px;letter-spacing:2px}
+.game-head p{font-size:13px;color:var(--ink3);flex:1;min-width:200px}
+.score{font-size:13px;color:var(--ink3)}
+.score b{color:var(--red);font-size:16px}
+
+.pair-wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.pair-col{display:flex;flex-direction:column;gap:10px}
+.pair-head{font-size:12px;letter-spacing:2px;color:var(--ink3);padding-bottom:2px;display:flex;align-items:center;gap:8px}
+.pair-head::after{content:"";height:1px;flex:1;background:var(--line)}
+.pair-item{
+  padding:12px 16px;border:1px solid var(--line);border-radius:4px;background:var(--paper2);
+  font-size:14px;text-align:left;transition:.16s;line-height:1.6;
+  min-height:54px;display:flex;align-items:center;
+}
+.pair-item:hover{border-color:var(--red2)}
+.pair-item.sel{border-color:var(--red);background:rgba(156,43,36,.06);box-shadow:0 0 0 2px rgba(156,43,36,.08)}
+.pair-item.ok{border-color:#3f6b4d;background:#e6efe4;color:#2e5138;cursor:default;box-shadow:inset 3px 0 0 #4a7c59}
+.pair-item.bad{animation:shake .4s;border-color:var(--red)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+.sort-wrap{display:flex;flex-direction:column;gap:10px}
+.sort-item{
+  display:flex;align-items:flex-start;gap:14px;padding:14px 18px;background:var(--paper2);
+  border:1px solid var(--line);border-radius:4px;font-size:14px;line-height:1.7;cursor:pointer;transition:.16s;
+}
+.sort-item:hover{border-color:var(--red2)}
+.sort-item .idx{
+  width:24px;height:24px;border-radius:50%;background:rgba(156,43,36,.08);color:var(--red);
+  display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;margin-top:2px;
+}
+.sort-item.ok{border-color:#4a7c59;background:rgba(74,124,89,.07)}
+.sort-item.ok .idx{background:#4a7c59;color:#fff}
+.sort-item.bad{border-color:var(--red);background:rgba(156,43,36,.06)}
+
+.irony-list{display:flex;flex-direction:column;gap:12px}
+.irony-item{padding:16px 20px;border:1px solid var(--line);border-radius:4px;background:var(--paper2);text-align:left;font-size:14.5px;line-height:1.9;transition:.16s;position:relative}
+.irony-item:hover{border-color:var(--red2)}
+.irony-item.ok{border-color:#4a7c59;background:rgba(74,124,89,.07)}
+.irony-item.bad{border-color:var(--red);background:rgba(156,43,36,.05)}
+.irony-item .fb{display:block;margin-top:8px;font-size:12.5px;color:var(--ink3);line-height:1.7}
+.irony-item.ok .fb{color:#33583e}
+.irony-item.bad .fb{color:var(--red)}
+
+/* ===== 考点 ===== */
+.acc{display:flex;flex-direction:column;gap:10px}
+.acc-item{background:var(--paper2);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.acc-head{width:100%;text-align:left;padding:14px 18px;display:flex;align-items:center;gap:12px;font-size:15px;transition:.16s}
+.acc-head:hover{background:rgba(156,43,36,.04)}
+.acc-head .sign{margin-left:auto;color:var(--red);font-size:16px;transition:.2s}
+.acc-item.open .acc-head .sign{transform:rotate(45deg)}
+.acc-body{display:none;padding:0 18px 18px;font-size:14px;color:var(--ink2);line-height:2;border-top:1px dashed var(--line)}
+.acc-item.open .acc-body{display:block;animation:fade .25s}
+.acc-body .q{color:var(--ink);border-left:2px solid var(--gold);padding-left:12px;margin:10px 0}
+.acc-body table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px;table-layout:auto}
+.acc-body th:first-child,.acc-body td:first-child{width:150px}
+.acc-body th,.acc-body td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.acc-body th{background:rgba(156,43,36,.05);color:var(--red);font-weight:600;white-space:nowrap}
+
+/* ===== 测试 ===== */
+.quiz-box{background:var(--paper2);border:1px solid var(--line);border-radius:6px;padding:28px;box-shadow:var(--shadow);max-width:860px;margin:0 auto}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.quiz-top .qno{font-size:12px;letter-spacing:2px;color:var(--ink3)}
+.quiz-top .qno b{color:var(--red);font-size:20px}
+.quiz-top .bar{flex:1;min-width:120px}
+.qtext{font-size:16.5px;line-height:1.95;margin-bottom:18px;color:var(--ink)}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{
+  padding:12px 16px;border:1px solid var(--line);border-radius:4px;background:#fff;
+  text-align:left;font-size:14.5px;line-height:1.75;transition:.16s;display:flex;gap:12px;align-items:flex-start;
+}
+.opt:hover{border-color:var(--red2)}
+.opt .k{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;color:var(--ink3)}
+.opt.ok{border-color:#3f6b4d;background:#e6efe4}
+.opt.ok .k{background:#4a7c59;color:#fff;border-color:#4a7c59}
+.opt.bad{border-color:#a3382f;background:#f7e7e3}
+.opt.bad .k{background:var(--red);color:#fff;border-color:var(--red)}
+.explain{margin-top:16px;padding:14px 18px;border-left:3px solid var(--gold);background:rgba(138,107,47,.06);font-size:13.5px;color:var(--ink2);line-height:1.95;display:none;border-radius:0 4px 4px 0}
+.explain.on{display:block;animation:fade .25s}
+.quiz-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+.result{text-align:center;padding:20px 0}
+.result .big{font-size:52px;color:var(--red);font-weight:600;line-height:1.2}
+.result .big small{font-size:15px;color:var(--ink3);font-weight:400}
+.result h3{font-size:20px;letter-spacing:2px;margin:10px 0}
+.result p{font-size:14px;color:var(--ink3)}
+.wrong-list{margin-top:24px;text-align:left}
+.wrong-item{padding:12px 16px;border-left:3px solid var(--red);background:rgba(156,43,36,.04);margin-bottom:10px;font-size:13.5px;line-height:1.8;border-radius:0 4px 4px 0}
+.wrong-item b{color:var(--red);display:block;font-weight:600;font-size:12px;letter-spacing:1px;margin-bottom:4px}
+
+/* ===== 底部 ===== */
+footer{border-top:1px solid var(--line);margin-top:60px;padding:26px 22px;text-align:center;font-size:12px;color:var(--ink3);line-height:1.9}
+footer b{color:var(--ink2);font-weight:600;letter-spacing:1px}
+
+/* 弹层 */
+.modal{position:fixed;inset:0;background:rgba(30,25,20,.5);z-index:80;display:none;align-items:center;justify-content:center;padding:24px}
+.modal.on{display:flex}
+.modal-in{background:var(--paper2);border-radius:6px;max-width:620px;width:100%;max-height:82vh;overflow:auto;padding:30px 32px;box-shadow:0 20px 60px rgba(0,0,0,.3);position:relative}
+.modal-in h4{font-size:20px;letter-spacing:2px;margin-bottom:6px}
+.modal-in .sub{font-size:12px;color:var(--ink3);margin-bottom:16px;letter-spacing:1px}
+.modal-in p{font-size:14.5px;line-height:2;color:var(--ink2)}
+.modal-in .close{position:absolute;right:16px;top:12px;font-size:20px;color:var(--ink3);width:32px;height:32px;border-radius:50%}
+.modal-in .close:hover{background:rgba(156,43,36,.08);color:var(--red)}
+
+@media (max-width:1024px){
+  .entries{grid-template-columns:repeat(2,1fr)}
+  .persons,.objs{grid-template-columns:repeat(2,1fr)}
+  .read-wrap{grid-template-columns:1fr}
+  .side{position:static}
+  .side ul{display:grid;grid-template-columns:repeat(2,1fr)}
+  .hero-grid{grid-template-columns:1fr}
+  .hero h2{font-size:44px;letter-spacing:8px}
+}
+@media (max-width:640px){
+  main{padding:20px 14px 70px}
+  .head-in{padding:8px 14px;gap:0;display:block}
+  .brand{margin-bottom:6px}
+  .progress-mini{display:none}
+  .head-right{align-items:flex-start;margin-left:0;margin-top:2px}
+  .copyright{font-size:10.5px;text-align:left;opacity:.75}
+  nav{flex-wrap:wrap;gap:2px;padding-bottom:4px}
+  nav::-webkit-scrollbar{display:none}
+  nav a{font-size:12.5px;padding:4px 9px}
+  .hero{padding-top:6px}
+  .hero h2{font-size:34px;letter-spacing:5px}
+  .entries,.persons,.objs,.routes,.pair-wrap{grid-template-columns:1fr}
+  .ch-title{font-size:26px}
+  .side ul{grid-template-columns:1fr}
+  .geo-line{grid-template-columns:repeat(2,1fr);gap:20px}
+  .geo-line::before{display:none}
+  .panel{padding:18px}
+  .quiz-box{padding:18px}
+  .flip{height:210px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head-in">
+    <div class="brand">
+      <span class="seal">朝花<br>夕拾</span>
+      <div>
+        <h1>朝花夕拾</h1>
+        <div class="sub">鲁迅 · 互动研读课件</div>
+      </div>
+    </div>
+    <nav id="nav">
+      <a href="#home" data-v="home" class="on">首页</a>
+      <a href="#panorama" data-v="panorama">全景</a>
+      <a href="#read" data-v="read">精读</a>
+      <a href="#figures" data-v="figures">人物</a>
+    <a href="#objects" data-v="objects">意象</a>
+      <a href="#games" data-v="games">闯关</a>
+      <a href="#exam" data-v="exam">考点</a>
+      <a href="#quiz" data-v="quiz">测试</a>
+    </nav>
+    <div class="head-right">
+      <div class="progress-mini">已读 <b id="navRead">0</b>/10</div>
+      <div class="copyright">
+        <span>© 2026 小予妈妈</span>
+        <span class="xh">小红书号：小予的程序媛妈妈</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ===== 视图：首页 ===== -->
+<section class="page on" id="v-home">
+  <div class="hero">
+    <div class="hero-grid">
+      <div>
+        <h2>朝花夕拾</h2>
+        <div class="pinyin">Zhao Hua Xi Shi · 1926</div>
+        <p class="lead">
+          早晨盛开的花，傍晚拾起来。<br>
+          十篇散文，写的都是<em>童年与少年</em>旧事，落笔时却已是中年人的冷眼与温情。<br>
+          一条线是<em>怀念</em>——保姆、老师、朋友；一条线是<em>批判</em>——孝道、庸医、看客。
+        </p>
+        <div class="tags">
+          <span class="tag">回忆性散文集</span>
+          <span class="tag">10 篇正文</span>
+          <span class="tag">1926 年</span>
+          <span class="tag">鲁迅唯一一部散文集</span>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="label">小 引 摘 录</div>
+        <p>“我常想在纷扰中寻出一点闲静来……带露折花，色香自然要好得多，但是我不能够。”</p>
+        <p style="margin-top:10px;color:var(--ink3);font-size:13px">所以只能“朝花夕拾”——从记忆里，把旧事一朵一朵拾回来。</p>
+        <div class="sig">—— 鲁迅，1927 年于广州</div>
+      </div>
+    </div>
+
+    <div class="entry-title">
+      <h3>六条学习路径</h3><div class="rule"></div><div class="no">按需进入</div>
+    </div>
+    <div class="entries">
+      <button class="entry" data-go="panorama">
+        <span class="ico">壹</span>
+        <h4>全景导览</h4>
+        <p>时间轴、地理轨迹、情感曲线，先看见整本书的骨架。</p>
+        <span class="go">进入 →</span>
+      </button>
+      <button class="entry" data-go="read">
+        <span class="ico">贰</span>
+        <h4>十篇精读</h4>
+        <p>每篇背景、结构、情节、人物、名句、考点，逐篇过关。</p>
+        <span class="go">进入 →</span>
+      </button>
+      <button class="entry" data-go="figures">
+        <span class="ico">叁</span>
+        <h4>人物图谱</h4>
+        <p>七个人物关系网，看清鲁迅为什么爱他们、怨他们。</p>
+        <span class="go">进入 →</span>
+      </button>
+      <button class="entry" data-go="objects">
+        <span class="ico">肆</span>
+        <h4>意象博物馆</h4>
+        <p>百草园、猫鼠、孝图、无常……翻牌看象征。</p>
+        <span class="go">进入 →</span>
+      </button>
+      <button class="entry" data-go="games">
+        <span class="ico">伍</span>
+        <h4>互动闯关</h4>
+        <p>配对、排序、辨反语，把知识变成手感。</p>
+        <span class="go">进入 →</span>
+      </button>
+      <button class="entry" data-go="exam">
+        <span class="ico">陆</span>
+        <h4>考点与测试</h4>
+        <p>文学常识、答题模板、随机组卷、错题回顾。</p>
+        <span class="go">进入 →</span>
+      </button>
+    </div>
+
+    <div class="readbar">
+      <span>阅读进度</span>
+      <div class="bar"><i id="homeBar"></i></div>
+      <b id="homePct">0%</b>
+      <span id="homeHint">从《狗·猫·鼠》开始</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：全景 ===== -->
+<section class="page" id="v-panorama">
+  <div class="sect-h"><h2>全景导览</h2><span class="cap">一本书的骨架：何时写、在哪写、写了谁</span></div>
+
+  <div class="timeline" id="timeline"></div>
+
+  <div class="sect-h" style="margin-top:10px"><h2>地理轨迹</h2><span class="cap">从绍兴到南京、到日本，再回北京</span></div>
+  <div class="geo">
+    <p class="note">《朝花夕拾》的空间不是随意摆放的：童年锁在绍兴，求学延伸到南京与仙台，回忆最终在北京落笔。地理的推移，正好是鲁迅精神成长的路线。</p>
+    <div class="geo-line">
+      <div class="geo-node"><div class="geo-dot"></div><h5>绍兴</h5><p>百草园 · 三味书屋 · 五猖会<br>《阿长》《父亲》《琐记》</p></div>
+      <div class="geo-node"><div class="geo-dot"></div><h5>南京</h5><p>江南水师学堂 · 矿路学堂<br>《琐记》下半</p></div>
+      <div class="geo-node"><div class="geo-dot"></div><h5>东京 · 仙台</h5><p>弘文学院 · 医学专门学校<br>《藤野先生》</p></div>
+      <div class="geo-node"><div class="geo-dot"></div><h5>北京</h5><p>1926 年写作地<br>大部分篇目在此完成</p></div>
+    </div>
+  </div>
+
+  <div class="sect-h" style="margin-top:34px"><h2>情感曲线</h2><span class="cap">温情回忆与冷峻批判，两条线同时推进</span></div>
+  <div class="mood">
+    <div id="moodChart"></div>
+    <div class="legend">
+      <span><i style="background:#9c2b24"></i>讽刺 / 批判强度</span>
+      <span><i style="background:#8a6b2f"></i>温情 / 怀念强度</span>
+      <span class="note">柱高为粗略比例，用于比较篇目间的情绪配比，不作精确量化。</span>
+    </div>
+  </div>
+
+  <div class="sect-h" style="margin-top:34px"><h2>三条阅读路线</h2><span class="cap">不知道从哪读起，就按路线走</span></div>
+  <div class="routes" id="routes"></div>
+  <div class="route-detail" id="routeDetail"></div>
+
+  <p class="note" style="margin-top:22px">说明：本课件收 10 篇正文，另在“小引”“后记”中取关键段落作为背景材料。原文以人民文学出版社《鲁迅全集》通行本为准，课件内引用为节选。</p>
+</section>
+
+<!-- ===== 视图：精读 ===== -->
+<section class="page" id="v-read">
+  <div class="sect-h"><h2>十篇精读</h2><span class="cap">逐篇：背景 → 结构 → 情节 → 人物 → 名句 → 考点</span></div>
+  <div class="read-wrap">
+    <aside class="side">
+      <div class="side-h">篇 目 目 录</div>
+      <ul id="chList"></ul>
+      <div class="side-foot">
+        <div class="bar"><i id="sideBar"></i></div>
+        <span id="sidePct">0%</span>
+      </div>
+    </aside>
+    <div id="chBody"></div>
+  </div>
+</section>
+
+<!-- ===== 视图：人物 ===== -->
+<section class="page" id="v-figures">
+  <div class="sect-h"><h2>人物图谱</h2><span class="cap">“我”是圆心，所有人都是记忆的证人</span></div>
+  <div class="graph-box">
+    <div id="graph"></div>
+    <div class="graph-tip">点击任一人名，查看人物档案 · 连线标注的是“我”对他的主要情感</div>
+  </div>
+  <div class="persons" id="personCards"></div>
+</section>
+
+<!-- ===== 视图：意象 ===== -->
+<section class="page" id="v-objects">
+  <div class="sect-h"><h2>意象博物馆</h2><span class="cap">鲁迅不直说，他把意思藏在物里 · 点击卡片翻面</span></div>
+  <div class="objs" id="objCards"></div>
+</section>
+
+<!-- ===== 视图：闯关 ===== -->
+<section class="page" id="v-games">
+  <div class="sect-h"><h2>互动闯关</h2><span class="cap">三关：配对、排序、辨反语</span></div>
+  <div class="game-tabs" id="gameTabs">
+    <button class="on" data-g="pair">第一关 · 人事配对</button>
+    <button data-g="sort">第二关 · 情节排序</button>
+    <button data-g="irony">第三关 · 捉反语</button>
+  </div>
+
+  <div class="game on" id="g-pair">
+    <div class="game-head">
+      <h3>人事配对</h3>
+      <p>左边是人物，右边是他/她最典型的一件事。先点左，再点右。</p>
+      <div class="score">得分 <b id="pairScore">0</b>/6</div>
+      <button class="btn" id="pairReset">重来</button>
+    </div>
+    <div class="pair-wrap">
+      <div class="pair-col" id="pairLeft"></div>
+      <div class="pair-col" id="pairRight"></div>
+    </div>
+  </div>
+
+  <div class="game" id="g-sort">
+    <div class="game-head">
+      <h3>情节排序</h3>
+      <p>按原文顺序点击事件，点对了会变绿。</p>
+      <div class="score">进度 <b id="sortScore">0</b>/5</div>
+      <button class="btn" id="sortReset">重来</button>
+    </div>
+    <div class="sort-wrap" id="sortList"></div>
+  </div>
+
+  <div class="game" id="g-irony">
+    <div class="game-head">
+      <h3>捉反语</h3>
+      <p>下面四句里，只有一句是鲁迅式的反语。找出来。</p>
+      <div class="score">答对 <b id="ironyScore">0</b>/4</div>
+      <button class="btn" id="ironyReset">重来</button>
+    </div>
+    <div class="irony-list" id="ironyList"></div>
+  </div>
+</section>
+
+<!-- ===== 视图：考点 ===== -->
+<section class="page" id="v-exam">
+  <div class="sect-h"><h2>考点梳理</h2><span class="cap">文学常识 · 人物形象 · 句段赏析 · 答题模板</span></div>
+  <div class="acc" id="accBox"></div>
+</section>
+
+<!-- ===== 视图：测试 ===== -->
+<section class="page" id="v-quiz">
+  <div class="sect-h"><h2>随机测试</h2><span class="cap">每次 10 题，从题库随机抽取</span></div>
+  <div class="quiz-box" id="quizBox"></div>
+</section>
+
+</main>
+
+<footer>
+  <b>朝花夕拾 · 互动课件</b><br>
+  单文件 · 纯本地运行 · 进度与错题保存在本机浏览器<br>
+  原文引用以通行本为准，仅作学习节选
+</footer>
+
+<div class="modal" id="modal">
+  <div class="modal-in">
+    <button class="close" id="modalClose">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   数据层
+   ============================================================ */
+const CHAPTERS = [
+{
+  id:"01", title:"狗·猫·鼠", date:"1926.2.21", place:"北京", type:"说理·讽刺",
+  hot:"常考：借物讽人",
+  oneLine:"借“仇猫”这件小事，把矛头指向标榜“公理正义”的“正人君子”。",
+  background:"写于1926年初，鲁迅正与现代评论派论战。文中“猫”并非只写猫，而是一个隐喻：它折磨弱者、玩弄猎物、还要摆出公允的姿态。",
+  structure:[
+    "起：由“有人说我仇猫”引出话题，先立靶子",
+    "承：追述仇猫的三条理由——折磨猎物、媚态、夜里嚎叫",
+    "转：插入童年隐鼠之死，阿长的误报让“我”恨错了猫",
+    "合：把猫的“性情”与人间的“正人君子”对照，完成讽刺"
+  ],
+  plot:[
+    "听人说“我”仇猫，依据是此前写的《兔和猫》",
+    "自述仇猫的真实理由：捕食时尽情玩弄弱者，深夜在屋顶上嚎叫",
+    "回忆童年养过的隐鼠，只有拇指大小，会在笔筒里爬来爬去",
+    "阿长踩死了隐鼠，却说是被猫吃掉的，“我”从此仇猫",
+    "后来知道真相，但对猫的厌恶已经定型"
+  ],
+  figures:[{name:"“我”",role:"叙述者"},{name:"阿长",role:"保姆，误报隐鼠之死"},{name:"猫",role:"隐喻：施暴却自称公允者"}],
+  quotes:[
+    {text:"虫蛆也许是不干净的，但它们并没有自鸣清高；鸷禽猛兽以较弱的动物为饵，不妨说是凶残的罢，但它们从来就没有竖过“公理”“正义”的旗子，使牺牲者直到被吃的时候为止，还是一味佩服赞叹它们。",note:"以虫蛆、猛兽反衬“正人君子”的虚伪：凶残不可怕，可怕的是凶残还要占据道义高地。"},
+    {text:"人呢，能直立了，自然是一大进步；能说话了，自然又是一大进步；能写字作文了，自然又是一大进步。然而也就堕落，因为那时也开始了说空话。",note:"层层递进的“进步”最后落到“说空话”，反讽收束。"}
+  ],
+  themes:["借物讽人","弱者与施暴者","伪善的“公理”"],
+  teach:"中考常考“猫”的象征意义与反语手法。答题要点：猫＝折磨弱者又标榜公允的“正人君子”；手法＝托物讽喻＋反语。",
+  questions:[
+    "鲁迅仇猫的三条理由分别指向猫的什么“品性”？这些品性如何对应到人？",
+    "隐鼠之死在全文结构中起什么作用？"
+  ]
+},
+{
+  id:"02", title:"阿长与《山海经》", date:"1926.3.10", place:"北京", type:"写人·怀念",
+  hot:"常考：欲扬先抑",
+  oneLine:"先写一个“讨厌”的保姆，最后写成一生的感激——欲扬先抑的典范。",
+  background:"阿长是鲁迅幼年的保姆“长妈妈”。文章写于1926年，距离童年已三十多年，是鲁迅少有的、把温情写到极致的篇章。",
+  structure:[
+    "抑：名字随便、规矩繁多、切切察察、睡相不好",
+    "再抑：元旦逼我说“恭喜”、讲长毛故事、踩死隐鼠",
+    "转：她告假回来，给我买来《山海经》",
+    "扬：震悚、敬意、“伟大的神力”，结尾祷祝"
+  ],
+  plot:[
+    "阿长这个名字，是顶替了前一个女工的名字，连真名都无人知道",
+    "元旦清晨要“我”说“恭喜”，还要吃福橘，说是“一年到头，顺顺流流”",
+    "她睡觉在床中间摆成一个“大”字，挤得“我”无法翻身",
+    "讲长毛的故事：说脱了裤子站在城墙上，大炮就放不出来",
+    "踩死隐鼠，却谎称是猫吃的，“我”一度叫她“阿长”以示报复",
+    "“我”渴望《山海经》，没人肯买；她不识字，却记成“三哼经”，走了几家书铺买回来"
+  ],
+  figures:[{name:"阿长（长妈妈）",role:"保姆"},{name:"“我”",role:"童年叙述者"},{name:"远房的叔祖",role:"提起《山海经》的人"}],
+  quotes:[
+    {text:"我似乎遇着了一个霹雳，全体都震悚起来；赶紧去接过来，打开纸包，是四本小小的书，略略一翻，人面的兽，九头的蛇，……果然都在内。",note:"“霹雳”“震悚”写惊喜之烈，儿童心理极真。"},
+    {text:"这又使我发生新的敬意了，别人不肯做，或不能做的事，她却能够做成功。她确有伟大的神力。",note:"“伟大的神力”是孩子的语言，也是全文情感的转折点。"},
+    {text:"仁厚黑暗的地母呵，愿在你怀里永安她的魂灵！",note:"由叙事转入抒情，一句祷词把怀念推到最高处。"}
+  ],
+  themes:["底层女性的善良","欲扬先抑","童年与感恩"],
+  teach:"“欲扬先抑”是本文最常考的写法。答题模板：先写……（抑），后写……（扬），前后形成反差，突出人物……的品质，使情感更真实、更有层次。",
+  questions:[
+    "文章前一半写阿长“讨厌”，后一半写“敬意”，这样安排好处是什么？",
+    "结尾为什么用“地母”而不是“上天”？"
+  ]
+},
+{
+  id:"03", title:"《二十四孝图》", date:"1926.5.10", place:"北京", type:"说理·批判",
+  hot:"常考：封建孝道的虚伪",
+  oneLine:"从一本儿童读物出发，拆穿“孝”被表演化、残酷化之后的荒谬。",
+  background:"“五四”之后，复古派提倡读经、推崇《二十四孝图》。鲁迅以童年阅读体验为切口，批判封建孝道的虚伪与反人性。",
+  structure:[
+    "起：诅咒一切反对白话、妨害白话者，立场先亮",
+    "承：回忆童年得到《二十四孝图》的经过",
+    "转：逐条点评——可仿效的、可疑的、可怕的",
+    "合：郭巨埋儿最可怕，因为它要求孩子为“孝”去死"
+  ],
+  plot:[
+    "童年得到一本《二十四孝图》，是长辈送的礼物",
+    "子路负米、黄香扇枕、陆绩怀橘——这些“还可以勉力仿效”",
+    "老莱子七十岁穿彩衣、装婴儿啼哭、诈跌仆地，让人反感其做作",
+    "郭巨埋儿：为省口粮供养母亲，要活埋亲生儿子",
+    "由此生出恐惧：怕听父母愁穷，怕见白发的祖母，觉得她与自己的生命“不两立”"
+  ],
+  figures:[{name:"“我”",role:"童年读者"},{name:"老莱子",role:"“娱亲”的表演者"},{name:"郭巨",role:"“埋儿”的孝子"}],
+  quotes:[
+    {text:"我总要上下四方寻求，得到一种最黑，最黑，最黑的咒文，先来诅咒一切反对白话，妨害白话者。",note:"三个“最黑”层层加重，把白话之争提到生死高度。"},
+    {text:"其中最使我不解，甚至于发生反感的，是“老莱子娱亲”和“郭巨埋儿”两件事。",note:"“不解”与“反感”并置，以儿童视角完成控诉，比直接批判更有力。"}
+  ],
+  themes:["封建孝道","儿童视角","反传统"],
+  teach:"常考“儿童视角”的作用：以孩子的“不解”“害怕”揭出成人世界的荒谬，比成人议论更真实、更有讽刺力。",
+  questions:[
+    "作者为什么花大量篇幅写“老莱子娱亲”的做作？",
+    "“怕父亲做孝子”这句，讽刺的落点在哪里？"
+  ]
+},
+{
+  id:"04", title:"五猖会", date:"1926.5.25", place:"北京", type:"记事·批判",
+  hot:"常考：父子冲突、心情对比",
+  oneLine:"一场孩子盼望已久的赛会，被父亲临行前的一句“背《鉴略》”彻底毁掉。",
+  background:"五猖会是绍兴一带的迎神赛会。文章写于1926年，鲁迅已四十余岁，回望的却是童年一次被“教育”掐断的快乐。",
+  structure:[
+    "盼：开篇铺陈赛会的难得与热闹，蓄足期待",
+    "变：临出发，父亲要求背《鉴略》，背不出不许去",
+    "熬：在众人的等待中强背，“粤自盘古，生于太荒”",
+    "冷：背完获准出发，但“我”已经没有兴致"
+  ],
+  plot:[
+    "“我”盼去看五猖会，笑着跳着，催大家快走",
+    "父亲站在“我”背后，慢慢地说：“去拿你的书来。”",
+    "要求背《鉴略》，背不出就不许去",
+    "母亲、工人、长妈妈都无从营救，只默默静候，“我”一字一句强背下来",
+    "到了东关，风景、点心、赛会的热闹，对“我”都“没有什么大意思”"
+  ],
+  figures:[{name:"“我”",role:"渴望看赛会的孩子"},{name:"父亲",role:"以背书为条件的家长"},{name:"母亲、工人、长妈妈",role:"旁观与等待者"}],
+  quotes:[
+    {text:"我至今一想起，还诧异我的父亲何以要在那时候叫我来背书。",note:"不控诉、不解释，只用“诧异”收尾，余味比愤怒更冷。"},
+    {text:"我却并没有他们那么高兴。开船以后，水路中的风景，盒子里的点心，以及到了东关的五猖会的热闹，对于我都似乎没有什么大意思。",note:"四个并列项逐一否定，写尽兴致被抽空后的空茫。"}
+  ],
+  themes:["封建教育","父子关系","期待与失落"],
+  teach:"“心情对比”是本文最常考的写法：前文越写盼望之切，后文越写失落之深。答题要点：以乐景写哀，倍增其哀。",
+  questions:[
+    "文章开头大段写赛会的热闹，有什么作用？",
+    "父亲为什么要“在那时候”让“我”背书？作者真的只是“诧异”吗？"
+  ]
+},
+{
+  id:"05", title:"无常", date:"1926.6.23", place:"北京", type:"说理·讽刺",
+  hot:"常考：鬼世界与人世界",
+  oneLine:"阴间的“无常”比阳间的人更有人情味——这是对人间公理的冷笑。",
+  background:"无常是绍兴迎神赛会与目连戏中的鬼差形象。鲁迅借民间戏曲里的鬼，反观现实中的“正人君子”。",
+  structure:[
+    "起：迎神赛会上最愿看的是“无常”",
+    "承：细写无常的装扮——高帽、破扇、铁索、算盘",
+    "转：讲无常因同情放人还阳，被大王误认“得钱买放”、捆打四十的故事",
+    "合：阴间尚有通融与人情，人间却只剩“公理”的空话"
+  ],
+  plot:[
+    "赛会上，“我”最爱看的是活无常：高帽、破芭蕉扇、铁索、算盘",
+    "无常的职责是勾魂，却常因同情而通融",
+    "传说他因同情暂放人还阳半刻，被大王误认为“得钱买放”，捆打四十",
+    "戏台上的无常，反倒比人间的判官更可亲近",
+    "文中特意辨明：要看的是“大戏”或“目连戏”，而不是普通的戏"
+  ],
+  figures:[{name:"无常",role:"阴间鬼差"},{name:"“我”",role:"看戏的孩子"},{name:"阎罗天子（大王）",role:"阴间权威"}],
+  quotes:[
+    {text:"一切鬼众中，就是他有点人情；我们不变鬼则已，如果要变鬼，自然就只有他可以比较的相亲近。",note:"“人情”二字是全篇的文眼。"},
+    {text:"想到生的乐趣，生固然可以留恋；但想到生的苦趣，无常也不一定是恶客。",note:"把“死”写得平和，反衬生的艰难。"}
+  ],
+  themes:["民间信仰","阴间与人间的对照","人情与公理"],
+  teach:"常考“无常”形象的意义：他是鬼，却有人情；人间的“正人君子”是人，却没有温度。对比中完成讽刺。",
+  questions:[
+    "作者写无常的“人情”，真正想说的是什么？",
+    "为什么用大量笔墨写装扮与戏曲细节？"
+  ]
+},
+{
+  id:"06", title:"从百草园到三味书屋", date:"1926.9.18", place:"北京", type:"记事·怀念",
+  hot:"必考：景物描写、过渡段",
+  oneLine:"一个自由的园子，一间规矩的书屋，写的是童年，也是一个人精神的起点。",
+  background:"百草园是鲁迅绍兴故居后的园子，三味书屋是他少年读书的私塾。1926年，鲁迅在厦门大学任教时写下这篇回忆。",
+  structure:[
+    "百草园之乐：景物、传说、捕鸟，三层铺开",
+    "过渡：不知道为什么要被送进书屋——“Ade，我的蟋蟀们”",
+    "三味书屋之严：拜孔子、拜先生、只读书",
+    "书屋之趣：后园玩耍、先生入神诵读、课上描绣像"
+  ],
+  plot:[
+    "百草园里有菜畦、石井栏、皂荚树、桑葚，有鸣蝉、黄蜂、叫天子",
+    "拔何首乌、摘覆盆子，听长妈妈讲美女蛇的传说",
+    "冬天雪地捕鸟：扫开雪、支起竹筛、系上长绳",
+    "被送进三味书屋，对着匾和鹿行礼——第一次算拜孔子，第二次算拜先生",
+    "先生寿镜吾，方正、质朴、博学，读书时“拗过去，拗过去”",
+    "学生趁先生入神，到后园玩耍，回屋描绣像"
+  ],
+  figures:[{name:"“我”",role:"童年叙述者"},{name:"寿镜吾",role:"三味书屋塾师"},{name:"长妈妈",role:"讲美女蛇传说"}],
+  quotes:[
+    {text:"不必说碧绿的菜畦，光滑的石井栏，高大的皂荚树，紫红的桑葚；也不必说鸣蝉在树叶里长吟，肥胖的黄蜂伏在菜花上，轻捷的叫天子忽然从草间直窜向云霄里去了。",note:"“不必说……也不必说……”先静后动，两句都从略；“单是……”才转入细写，层次由此展开。"},
+    {text:"铁如意，指挥倜傥，一坐皆惊呢；金叵罗，颠倒淋漓噫，千杯未醉嗬……",note:"先生入神诵读的句子，声音描写让人物立起来。"}
+  ],
+  themes:["童年自由","私塾教育","景物描写"],
+  teach:"景物描写必考。要点：①多感官（视觉、听觉、触觉）；②动静结合；③由低到高、由静到动的顺序；④“不必说……也不必说……单是……”的递进句式。",
+  questions:[
+    "“Ade，我的蟋蟀们！Ade，我的覆盆子们和木莲们！”这句用了什么修辞？表达什么心情？",
+    "三味书屋的先生是“严”还是“可爱”？从文中找依据。"
+  ]
+},
+{
+  id:"07", title:"父亲的病", date:"1926.10.7", place:"北京", type:"记事·批判",
+  hot:"常考：庸医、细节描写",
+  oneLine:"两位“名医”轮番登场，药引越来越奇，父亲还是一天天死去。",
+  background:"鲁迅父亲周伯宜病逝于1896年，年仅三十余岁。这场病与庸医的诊治，是鲁迅后来赴日学医的直接动因之一。",
+  structure:[
+    "起：父亲病重，请“名医”诊治",
+    "承：药引越来越奇——原配蟋蟀、平地木、败鼓皮丸",
+    "转：换医生，仍是“医能医病，不能医命”的说辞",
+    "合：父亲临终，“我”大声呼喊，成为一生最大的错处"
+  ],
+  plot:[
+    "第一位“名医”诊金一元四角，药引起码是芦根、经霜三年的甘蔗，一换方就要忙一大场",
+    "第二位陈莲河，药引更奇：“蟋蟀一对”要原配、“平地木十株”，外加“败鼓皮丸”；又说“医能医病，不能医命”",
+    "父亲的病日渐沉重，喘气长久，“我”听得很吃力",
+    "临终前，衍太太让“我”大声叫“父亲”，一直叫到他咽气",
+    "“我”后来每想起那声音，就觉得是对父亲最大的错处"
+  ],
+  figures:[{name:"父亲",role:"病者"},{name:"“我”",role:"儿子、叙述者"},{name:"陈莲河",role:"庸医"},{name:"衍太太",role:"出主意的邻居"}],
+  quotes:[
+    {text:"我现在还听到那时的自己的这声音，每听到时，就觉得这却是我对于父亲的最大的错处。",note:"以自责收束，批判庸医之外，更写活人的无知与残忍。"},
+    {text:"父亲的喘气颇长久，连我也听得很吃力，然而谁也不能帮助他。",note:"白描写临终，没有一个形容词，却极沉。"}
+  ],
+  themes:["庸医与迷信","父子之情","自责与悔恨"],
+  teach:"常考“药引”的讽刺作用：药引越奇，越显出医生的无能与会糊弄；同时写出病家的绝望——只能抓住这些荒诞的稻草。",
+  questions:[
+    "作者写“药引”越来越奇怪，用意是什么？",
+    "结尾的“最大的错处”，错在哪里？"
+  ]
+},
+{
+  id:"08", title:"琐记", date:"1926.10.08", place:"北京", type:"记事·成长",
+  hot:"常考：离开绍兴、南京求学",
+  oneLine:"从衍太太的流言，到南京的新学堂——一个人开始离家，去寻找别样的路。",
+  background:"本篇记鲁迅1898年离开绍兴、赴南京求学的经历，是他思想转变的关键一段：从旧学走向新学，从绍兴走向世界。",
+  structure:[
+    "起：衍太太的伪善——鼓励孩子胡闹，再散播流言",
+    "承：偷首饰的谣言逼“我”决心离开",
+    "转：江南水师学堂的“乌烟瘴气”，改考矿路学堂",
+    "合：读《天演论》，接受“物竞天择”，走向新学"
+  ],
+  plot:[
+    "衍太太鼓励孩子吃冰、打旋、看坏书，转头就向大人告状",
+    "她怂恿“我”偷母亲的首饰，又说“我”已经偷了，流言四起",
+    "“我”决定离开绍兴，“好。那么，走罢！”",
+    "江南水师学堂：爬桅杆、功课陈腐，规矩森严",
+    "改入矿路学堂，读《天演论》，“物竞天择，适者生存”"
+  ],
+  figures:[{name:"衍太太",role:"伪善的邻居"},{name:"“我”",role:"少年求学者"},{name:"母亲",role:"家人"}],
+  quotes:[
+    {text:"好。那么，走罢！",note:"四个字独立成段，是少年决裂的宣言，也是全篇的转折。"},
+    {text:"爬上天空二十丈和钻下地面二十丈，结果还是一无所能，学问是“上穷碧落下黄泉，两处茫茫皆不见”了。",note:"自嘲中带锋芒，写新旧学堂的空疏。"}
+  ],
+  themes:["流言与伪善","出走","新学与旧学"],
+  teach:"常考“衍太太”形象：表面热心、实则伪善、爱看热闹、惯于造谣。与《阿长》中的阿长形成对照——一个真心，一个假意。",
+  questions:[
+    "衍太太的“伪善”是通过哪些细节写出来的？",
+    "“走罢”这两个字，为什么单独成段？"
+  ]
+},
+{
+  id:"09", title:"藤野先生", date:"1926.10.12", place:"北京", type:"写人·怀念",
+  hot:"必考：师恩、爱国情感",
+  oneLine:"一位日本老师，几张改过的讲义，让鲁迅在异国看见“伟大”。",
+  background:"1904年，鲁迅入仙台医学专门学校，藤野严九郎是他的解剖学教师。1926年，鲁迅在厦门写下此文，此时距离开仙台已二十余年。",
+  structure:[
+    "东京：清国留学生的辫子与樱花，失望",
+    "仙台：初见藤野——黑瘦、八字须、戴眼镜",
+    "四件事：改讲义、纠解剖图、问实习、问裹脚",
+    "东京再会：匿名信与看电影，弃医从文",
+    "收束：照片与讲义，成为继续战斗的勇气"
+  ],
+  plot:[
+    "东京看到清国留学生赏樱花、盘辫子，“实在标致极了”",
+    "到仙台，藤野先生衣着模糊，冬天穿旧外套，被管车的疑为扒手",
+    "藤野每周添改“我”的讲义，连血管位置都一一订正",
+    "纠正解剖图，说“解剖图不是美术”；问中国女人裹脚的事",
+    "匿名信事件：“你改悔罢！”——被怀疑靠藤野漏题",
+    "看电影事件：中国人围观同胞被枪毙而无动于衷",
+    "“我”决定弃医从文，临别藤野赠照片，题“惜别”"
+  ],
+  figures:[{name:"藤野严九郎",role:"解剖学教师"},{name:"“我”",role:"留学生"},{name:"清国留学生",role:"反面群像"}],
+  quotes:[
+    {text:"他的性格，在我的眼里和心里是伟大的，虽然他的姓名并不为许多人所知道。",note:"“伟大”与“不为人知”并置，写的是无名者的分量。"},
+    {text:"每当夜间疲倦，正想偷懒时，仰面在灯光中瞥见他黑瘦的面貌，似乎正要说出抑扬顿挫的话来，便使我忽又良心发现，而且增加勇气了，于是点上一枝烟，再继续写些为“正人君子”之流所深恶痛疾的文字。",note:"结尾把怀念转成行动：纪念一个人，就是照着他的样子继续做。"}
+  ],
+  themes:["师恩","爱国情感","弃医从文"],
+  teach:"必考四件事及其作用：①添改讲义——认真负责；②纠正解剖图——严谨求实；③关心解剖实习——真诚关怀；④了解女人裹脚——求实精神。答题时事件与品质一一对应。",
+  questions:[
+    "“匿名信事件”和“看电影事件”在文中起什么作用？",
+    "结尾为什么写“正人君子”之流？怀念老师与批判现实如何统一？"
+  ]
+},
+{
+  id:"10", title:"范爱农", date:"1926.11.18", place:"北京", type:"写人·悼念",
+  hot:"必考：人物形象、白描",
+  oneLine:"一个“可恶”的人，最后成了“我”最放不下的朋友。",
+  background:"范爱农是鲁迅留日同学、辛亥革命后绍兴的同事。他耿直孤傲、不通世故，最终落魄投水。此文是鲁迅为亡友作的悼文。",
+  structure:[
+    "抑：初识——同乡会上主张不发电报，“我”觉得他可恶",
+    "承：写他的孤傲、耿直、不合时宜，在世上处处碰壁",
+    "转：辛亥革命后重逢，冰释前嫌，成为同事与酒友",
+    "合：落水而死，遗下夫人和幼女，结尾一问，余痛不尽"
+  ],
+  plot:[
+    "徐锡麟被杀，同乡会讨论发电报，范爱农反对：“杀的杀掉了，死的死掉了，还发什么屁电报呢”",
+    "“我”觉得他“可恶”，又觉得他“离奇”",
+    "辛亥革命后，两人在绍兴重逢，范爱农做监学，常与“我”喝酒",
+    "他耿直、不通人情，被人排挤，最终失业、穷困",
+    "传闻他落水而死——他是凫水的好手，捞上来时却“直立着”",
+    "结尾想到他唯一的女儿，不知景况如何"
+  ],
+  figures:[{name:"范爱农",role:"留日同学、亡友"},{name:"“我”",role:"从误解到相知"},{name:"鲁迅的同事",role:"排挤范爱农者"}],
+  quotes:[
+    {text:"这是一个高大身材，长头发，眼球白多黑少的人，看人总像在渺视。",note:"白描肖像，一句写出孤傲与不合群。"},
+    {text:"现在不知他唯一的女儿景况如何？倘在上学，中学已该毕业了罢。",note:"不写悲痛，只算时间，哀思反而更长。"}
+  ],
+  themes:["知识分子命运","误解与相知","白描写人"],
+  teach:"常考人物形象概括：范爱农——耿直孤傲、愤世嫉俗、不通世故、命运坎坷。答题要“性格＋原文事件”配对，不能只贴标签。",
+  questions:[
+    "文章开头的“可恶”与结尾的沉痛，构成了什么关系？",
+    "“直立着”淹死这个细节，为什么让人心惊？"
+  ]
+}
+];
+
+/* 人物档案 */
+const PERSONS = [
+{name:"阿长",role:"保姆 · 长妈妈",letter:"长",attr:["善良","朴实","迷信","唠叨"],
+ text:"不识字，却记住了“三哼经”，走几家书铺为“我”买回《山海经》。规矩多、爱絮叨，元旦逼“我”说“恭喜”，睡觉摆成“大”字；踩死隐鼠却谎称是猫吃的。",
+ rel:"情感：厌烦 → 敬意 → 一生怀念",chapter:"02"},
+{name:"寿镜吾",role:"三味书屋塾师",letter:"寿",attr:["方正","质朴","博学","迂执"],
+ text:"高而瘦，须发花白，戴大眼镜。读书入神时“将头仰起，摇着，向后面拗过去，拗过去”。对学生到后园玩耍、课上描绣像，多是睁一眼闭一眼。",
+ rel:"情感：敬重中带一点笑意",chapter:"06"},
+{name:"藤野严九郎",role:"仙台医专教师",letter:"藤",attr:["严谨","真诚","无民族偏见"],
+ text:"黑瘦、八字须、戴眼镜，衣着模糊，冬天穿旧外套。每周添改“我”的讲义，连血管位置都订正；纠正解剖图，说“解剖图不是美术”；临别赠照片，题“惜别”。",
+ rel:"情感：感激与敬仰，“伟大”",chapter:"09"},
+{name:"范爱农",role:"留日同学 · 亡友",letter:"范",attr:["孤傲","耿直","不通世故"],
+ text:"高大身材、长头发、眼球白多黑少，看人像在渺视。同乡会上反对发电报，被“我”视为可恶；辛亥后重逢，成酒友。最终失业穷困，落水而死。",
+ rel:"情感：误解 → 相知 → 沉痛悼念",chapter:"10"},
+{name:"父亲",role:"周伯宜",letter:"父",attr:["严厉","病弱","旧式家长"],
+ text:"在《五猖会》里，临行前要“我”背《鉴略》，背不出不许去看赛会；在《父亲的病》里，被庸医与奇药引耽误，临终时被儿子大声呼喊。",
+ rel:"情感：隔膜、愧疚、无法弥补",chapter:"04 / 07"},
+{name:"衍太太",role:"邻居",letter:"衍",attr:["伪善","爱看热闹","惯于造谣"],
+ text:"鼓励孩子吃冰、打旋、看坏书，转头向大人告状；怂恿“我”偷母亲首饰，又散播“我”已偷窃的流言，最终逼得“我”离开绍兴。",
+ rel:"情感：厌恶、警惕",chapter:"07 / 08"},
+{name:"无常",role:"民间戏曲形象",letter:"无",attr:["有人情","通融","可亲近"],
+ text:"高帽、破芭蕉扇、铁索、算盘。职司勾魂，却因同情暂放人还阳半刻，被大王误认为“得钱买放”，捆打四十。鲁迅说：一切鬼众中，就是他有点人情。",
+ rel:"情感：亲近、借鬼讽人",chapter:"05"}
+];
+
+/* 意象 */
+const OBJECTS = [
+{name:"百草园",from:"《从百草园到三味书屋》",front:"一个荒园，孩子眼里的整个世界。",back:"象征童年的自由与想象：菜畦、皂荚树、鸣蝉、美女蛇的传说。它与后面规矩森严的三味书屋构成一对，自由与约束的对照就是全文骨架。"},
+{name:"三味书屋",from:"《从百草园到三味书屋》",front:"一间私塾，规矩压着人，也藏着趣味。",back:"象征旧式教育的秩序：拜孔子、只读书、不许问“怪哉”。但先生入神诵读、学生描绣像，说明规矩之下仍有人的温度——不是简单的批判。"},
+{name:"猫",from:"《狗·猫·鼠》",front:"折磨弱者，还要摆出公允的姿态。",back:"隐喻“正人君子”：捕食时尽情玩弄猎物，深夜在屋顶上嚎叫，事后却一脸端庄。鲁迅的锋芒不在猫，而在“明明凶残却自居公理”的人。"},
+{name:"隐鼠",from:"《狗·猫·鼠》",front:"拇指大的小生命，死在误会里。",back:"象征弱者与无辜者。它被阿长踩死，却被说成猫所吃；“我”恨错了对象多年。误会本身也是一种讽刺：偏见往往建立在别人转述的“事实”上。"},
+{name:"《二十四孝图》",from:"《二十四孝图》",front:"一本讲“孝”的图画书，读来让人害怕。",back:"象征被表演化、残酷化的封建伦理。老莱子装婴儿是“做作”，郭巨埋儿是“吃人”。鲁迅用孩子的“不解”与“害怕”，拆穿了成人世界的道德表演。"},
+{name:"五猖会",from:"《五猖会》",front:"盼了很久的热闹，被一本书截断。",back:"象征被父权与功名教育掐灭的童年快乐。赛会越热闹，背书后的索然无味越刺人——快乐不是被剥夺，是被“允许”之后再也回不来了。"},
+{name:"无常",from:"《无常》",front:"阴间的鬼差，比阳间的人更有人情。",back:"象征民间世界里残存的人道与通融。他因同情放人还阳而挨打；人间的“公理”却只讲规矩不讲人。鬼有人情，人却无温度，这是全文的冷箭。"},
+{name:"药引",from:"《父亲的病》",front:"原配蟋蟀一对，平地木十株。",back:"象征庸医的无能与病家的绝望。药引越奇，越显得医术空洞；而病家明知荒诞仍要一试，写的是人在绝境里抓住任何一根稻草的悲哀。"},
+{name:"讲义与照片",from:"《藤野先生》",front:"改到血管位置的讲义，题着“惜别”的照片。",back:"象征超越国界的师恩与人格感召。讲义上每一处红笔，都是“认真”二字；照片挂在墙上，是在疲倦时提醒自己继续写下去的理由。"}
+];
+
+/* 配对题库 */
+const PAIRS = [
+{l:"阿长",r:"不识字，却走几家书铺买回《山海经》"},
+{l:"寿镜吾",r:"读书入神，头向后“拗过去，拗过去”"},
+{l:"藤野先生",r:"每周添改讲义，连血管位置都订正"},
+{l:"范爱农",r:"同乡会上反对发电报：“还发什么屁电报呢”"},
+{l:"衍太太",r:"怂恿孩子胡闹，再散播偷首饰的流言"},
+{l:"父亲",r:"临去看赛会前，要儿子先背《鉴略》"}
+];
+
+/* 排序题 */
+const SORTS = [
+{title:"《五猖会》",items:[
+"“我”笑着跳着，催他们要搬得快",
+"正要出发，父亲忽然说：“去拿你的书来。”",
+"“我”在众人等待中强背《鉴略》",
+"背完获准出发，一家人上了船",
+"到了东关，赛会的热闹对“我”已没有大意思"
+]},
+{title:"《从百草园到三味书屋》",items:[
+"百草园里的景物：菜畦、石井栏、皂荚树、桑葚",
+"长妈妈讲美女蛇的传说",
+"冬天在雪地里捕鸟",
+"被送进三味书屋，拜孔子与先生",
+"课上描绣像，先生在后园里找到我们"
+]}
+];
+
+/* 反语题 */
+const IRONYS = [
+{
+q:"下列哪一句是反语？",
+opts:[
+"他的性格，在我的眼里和心里是伟大的，虽然他的姓名并不为许多人所知道。",
+"东京也无非是这样。上野的樱花烂熳的时节，望去确也像绯红的轻云，但花下也缺不了成群结队的“清国留学生”的速成班。",
+"我现在还听到那时的自己的这声音，每听到时，就觉得这却是我对于父亲的最大的错处。",
+"仁厚黑暗的地母呵，愿在你怀里永安她的魂灵！"
+],
+a:1,
+fb:"“无非是这样”“确也像”“也缺不了”，语气轻描淡写，实际是失望与嘲讽：樱花美，辫子丑，留学生不学无术。这是典型的反语。"
+},
+{
+q:"“实在标致极了”一句，讽刺的是什么？",
+opts:[
+"清国留学生盘着辫子、赏樱花的丑态",
+"上野樱花的颜色过于艳丽",
+"东京的天气潮湿难耐",
+"日本学生的衣着讲究"
+],
+a:0,
+fb:"“标致”本是褒义，却用来写盘辫子、不务正业的留学生，褒词贬用，反语讽刺。"
+},
+{
+q:"“正人君子”在《朝花夕拾》中通常指谁？",
+opts:[
+"品行端正的读书人",
+"现代评论派等标榜公正、实则偏私的文人",
+"绍兴乡下的普通乡绅",
+"藤野先生这样的正直教师"
+],
+a:1,
+fb:"鲁迅把“正人君子”加上引号，指那些以“公理”“正义”自居、实则党同伐异的文人。这是全书反复出现的讽刺符号。"
+},
+{
+q:"“伟大”一词在《藤野先生》中的用法，属于哪一种？",
+opts:[
+"反语，表面称赞实则贬低",
+"褒词贬用，暗含挖苦",
+"直抒胸臆的真诚敬仰",
+"夸张，用于制造幽默"
+],
+a:2,
+fb:"这里的“伟大”是真心的敬仰，不含反讽。判断反语要看语境与对象，不能见“伟大”就当作讽刺。"
+}
+];
+
+/* 测试题库 */
+const QUIZ = [
+{q:"《朝花夕拾》原名是什么？",o:["《旧事重提》","《朝花夕拾》","《呐喊》","《坟》"],a:0,e:"《朝花夕拾》原名《旧事重提》，1928年出版时改题今名。"},
+{q:"《朝花夕拾》共收入多少篇散文（正文）？",o:["8篇","10篇","12篇","14篇"],a:1,e:"正文10篇，另有《小引》和《后记》。"},
+{q:"《朝花夕拾》主要写于哪一年？",o:["1918年","1926年","1928年","1936年"],a:1,e:"正文十篇写于1926年：前五篇在北京，后五篇在厦门。"},
+{q:"下列不属于《朝花夕拾》的是？",o:["《藤野先生》","《范爱农》","《社戏》","《无常》"],a:2,e:"《社戏》收在小说集《呐喊》中，不是散文。"},
+{q:"“仁厚黑暗的地母呵，愿在你怀里永安她的魂灵！”出自？",o:["《阿长与〈山海经〉》","《父亲的病》","《琐记》","《范爱农》"],a:0,e:"这句在《阿长与〈山海经〉》最后，是全文情感的收束。“仁厚”和“黑暗”不打架：她一辈子在暗处，给孩子的却是暖的。“地母”比“上天”更沉，也更低。"},
+{q:"藤野先生为鲁迅做的四件事中，不包括？",o:["添改讲义","纠正解剖图","关心解剖实习","代付学费"],a:3,e:"四件事是：添改讲义、纠正解剖图、关心解剖实习、了解女人裹脚。"},
+{q:"《五猖会》中父亲要“我”背的书是？",o:["《论语》","《鉴略》","《山海经》","《二十四孝图》"],a:1,e:"父亲要“我”背《鉴略》，“粤自盘古，生于太荒”即其中句子。"},
+{q:"范爱农最终的结局是？",o:["病逝","落水而死","远走日本","被捕入狱"],a:1,e:"范爱农失业穷困，传闻落水而死；他是凫水的好手，捞上来时却“直立着”。"},
+{q:"《琐记》中，逼得鲁迅离开绍兴的直接原因是？",o:["父亲去世","衍太太散播偷首饰的流言","学堂解散","与先生争吵"],a:1,e:"衍太太怂恿又造谣，“我”不堪流言，决定“走罢”。"},
+{q:"“无常”这一形象的特点，最准确的是？",o:["冷酷无情","比人更有人情","贪财好利","愚昧无知"],a:1,e:"无常因同情私放人还阳而挨打，鲁迅说他“有点人情”。"},
+{q:"《父亲的病》中，“原配蟋蟀一对”这类药引起了什么作用？",o:["显示医生高明","讽刺庸医的荒诞","表现家境富裕","说明药材珍贵"],a:1,e:"药引越奇，越显医术空洞，也写出病家的绝望。"},
+{q:"《狗·猫·鼠》中，隐鼠实际死于谁手？",o:["猫","阿长","父亲","衍太太"],a:1,e:"阿长踩死了隐鼠，却说是猫吃的，“我”因此恨错了猫。"},
+{q:"“这是一个高大身材，长头发，眼球白多黑少的人”写的是？",o:["藤野先生","范爱农","寿镜吾","无常"],a:1,e:"白描：只写身高、头发、眼色，不写心情，孤傲就出来了。对比着记——藤野先生是黑瘦、八字须、戴眼镜、衣着模糊；寿镜吾是高而瘦、须发花白、戴大眼镜；无常是高帽、破芭蕉扇、铁索、算盘。四个人都靠外貌一笔立住。"},
+{q:"《二十四孝图》中，最使童年鲁迅害怕的是？",o:["黄香扇枕","陆绩怀橘","郭巨埋儿","子路负米"],a:2,e:"郭巨为养母而要埋儿，孩子害怕自己也被埋掉。"},
+{q:"《从百草园到三味书屋》中，讲美女蛇传说的人是？",o:["阿长","衍太太","寿镜吾","母亲"],a:0,e:"长妈妈（阿长）讲美女蛇的故事。"},
+{q:"《朝花夕拾》的体裁是？",o:["小说集","散文集","杂文集","诗歌集"],a:1,e:"回忆性散文集，是鲁迅唯一一部散文集。"},
+{q:"“好。那么，走罢！”这一独立成段的句子出自？",o:["《琐记》","《范爱农》","《藤野先生》","《五猖会》"],a:0,e:"《琐记》中少年决定离开绍兴的宣言。"},
+{q:"鲁迅弃医从文的直接触发事件是？",o:["匿名信事件","看电影事件","藤野先生劝告","考试成绩不佳"],a:1,e:"看到中国人围观同胞被枪毙而无动于衷，鲁迅认为救治精神比救治身体更要紧。"},
+{q:"《无常》中，无常因何被大王责打？",o:["勾魂不力","私放人还阳半刻","偷了铁索","擅离职守"],a:1,e:"因同情暂放人还阳半刻，被大王误认为“得钱买放”，捆打四十。"},
+{q:"《朝花夕拾》的书名含义是？",o:["早晨的花晚上拾起，比喻从记忆中重提旧事","花开花落的自然规律","纪念一位叫朝花的人","比喻人生的短暂"],a:0,e:"“朝花夕拾”即早上的花傍晚拾起，喻中年回望童年旧事。"}
+];
+
+/* ============================================================
+   状态与持久化
+   ============================================================ */
+const KEY = "zhxs_course_v1";
+let store = {
+  read: [],
+  fav: [],
+  wrong: [],
+  pairBest: 0,
+  sortDone: 0,
+  ironyDone: 0,
+  quizBest: 0
+};
+try{
+  const raw = localStorage.getItem(KEY);
+  if(raw) store = Object.assign(store, JSON.parse(raw));
+}catch(err){}
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(err){}
+}
+const state = { view:"home", ch:0, route:null, quiz:[], qi:0, qAns:null };
+
+/* ============================================================
+   工具
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = t => String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const cn = ["零","一","二","三","四","五","六","七","八","九","十"];
+function readCount(){ return store.read.length; }
+
+function switchView(v){
+  state.view = v;
+  $$(".page").forEach(p=>p.classList.remove("on"));
+  const el = $("#v-"+v);
+  if(el) el.classList.add("on");
+  $$("#nav a").forEach(a=>a.classList.toggle("on", a.dataset.v===v));
+  if(v==="read") renderChapter();
+  if(v==="figures") renderPersons();
+  updateProgress();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ============================================================
+   进度
+   ============================================================ */
+function updateProgress(){
+  const n = readCount(), pct = Math.round(n/10*100);
+  $("#navRead").textContent = n;
+  if($("#homeBar")) $("#homeBar").style.width = pct+"%";
+  if($("#homePct")) $("#homePct").textContent = pct+"%";
+  if($("#homeHint")){
+    const next = CHAPTERS.find(c=>!store.read.includes(c.id));
+    $("#homeHint").textContent = next ? ("下一篇：" + next.title) : "十篇已读完，去测试检验一下";
+  }
+  const sb = $("#sideBar"), sp = $("#sidePct");
+  if(sb){ sb.style.width = pct+"%"; sp.textContent = pct+"%"; }
+}
+
+/* ============================================================
+   首页入口
+   ============================================================ */
+$$("[data-go]").forEach(b=>{
+  b.onclick = ()=>{ location.hash = b.dataset.go; };
+});
+
+/* ============================================================
+   全景：时间轴
+   ============================================================ */
+function renderTimeline(){
+  $("#timeline").innerHTML = CHAPTERS.map(c=>{
+    const d = c.date.split(".");
+    return `
+    <div class="tl-row">
+      <div class="tl-year">${+d[1]}/${+d[2]}<small>1926</small></div>
+      <div class="tl-body">
+        <div class="tl-card" data-ch="${c.id}">
+          <span class="t">${c.title}</span>
+          <span class="p">${c.place} · ${c.type}</span>
+          <span class="k">考点 · ${c.hot.replace("常考：","")}</span>
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+  $$(".tl-card").forEach(card=>{
+    card.onclick = ()=>{ state.ch = CHAPTERS.findIndex(x=>x.id===card.dataset.ch); location.hash="read"; };
+  });
+}
+
+/* ============================================================
+   全景：情感曲线（SVG 柱线组合）
+   ============================================================ */
+const MOOD = [
+  {id:"01",short:"猫·鼠",sat:85,warm:30},
+  {id:"02",short:"阿长",sat:40,warm:95},
+  {id:"03",short:"二十四孝",sat:90,warm:20},
+  {id:"04",short:"五猖会",sat:80,warm:35},
+  {id:"05",short:"无常",sat:75,warm:45},
+  {id:"06",short:"百草园",sat:35,warm:90},
+  {id:"07",short:"父亲的病",sat:85,warm:55},
+  {id:"08",short:"琐记",sat:70,warm:40},
+  {id:"09",short:"藤野先生",sat:60,warm:88},
+  {id:"10",short:"范爱农",sat:65,warm:80}
+];
+function renderMood(){
+  const W=1080,H=320,pad={l:44,r:16,t:26,b:54};
+  const iw=W-pad.l-pad.r, ih=H-pad.t-pad.b;
+  const bw = iw/MOOD.length*0.46;
+  let g = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
+  g += `<line x1="${pad.l}" y1="${pad.t+ih}" x2="${W-pad.r}" y2="${pad.t+ih}" stroke="#ddd2bd" stroke-width="1"/>`;
+  [0,25,50,75,100].forEach(v=>{
+    const y = pad.t+ih-(v/100)*ih;
+    g += `<line x1="${pad.l}" y1="${y}" x2="${W-pad.r}" y2="${y}" stroke="#eee6d3" stroke-width="1"/>`;
+    g += `<text x="${pad.l-10}" y="${y+4}" fill="#9a9184" font-size="11" text-anchor="end">${v}</text>`;
+  });
+  MOOD.forEach((m,i)=>{
+    const cx = pad.l + iw/MOOD.length*(i+0.5);
+    const h1 = m.sat/100*ih, h2 = m.warm/100*ih;
+    g += `<rect x="${cx-bw}" y="${pad.t+ih-h1}" width="${bw}" height="${h1}" fill="#9c2b24" opacity=".72" rx="2"/>`;
+    g += `<rect x="${cx+2}" y="${pad.t+ih-h2}" width="${bw}" height="${h2}" fill="#8a6b2f" opacity=".72" rx="2"/>`;
+    const ch = CHAPTERS[i];
+    g += `<text x="${cx}" y="${H-32}" fill="#4a443b" font-size="11.5" text-anchor="middle">${m.short}</text>`;
+    g += `<text x="${cx}" y="${H-16}" fill="#a09889" font-size="10" text-anchor="middle">${ch.date.slice(5)}</text>`;
+  });
+  g += `<text x="${pad.l}" y="16" fill="#9a9184" font-size="11" letter-spacing="2">情绪配比 · %</text>`;
+  g += `</svg>`;
+  $("#moodChart").innerHTML = g;
+}
+
+/* ============================================================
+   三条路线
+   ============================================================ */
+const ROUTES = [
+  {id:"a",name:"童年生活线",desc:"从保姆、园子、私塾到父亲的病——看见一个人怎样长大。",ids:["02","06","04","07","01"]},
+  {id:"b",name:"求学成长线",desc:"离开绍兴，经南京到日本，再回北京——看见思想怎样转弯。",ids:["08","09","10"]},
+  {id:"c",name:"批判锋芒线",desc:"孝道、庸医、看客、正人君子——看见鲁迅的冷与痛。",ids:["03","05","07","01"]}
+];
+function renderRoutes(){
+  $("#routes").innerHTML = ROUTES.map(r=>`
+    <div class="route" data-r="${r.id}">
+      <h4><i></i>${r.name}</h4>
+      <p>${r.desc}</p>
+      <div class="cnt">共 ${r.ids.length} 篇 · 点击展开</div>
+    </div>`).join("");
+  $$(".route").forEach(el=>{
+    el.onclick = ()=> showRoute(el.dataset.r);
+  });
+}
+function showRoute(id){
+  const r = ROUTES.find(x=>x.id===id);
+  state.route = id;
+  $$(".route").forEach(e=>e.classList.toggle("on", e.dataset.r===id));
+  const d = $("#routeDetail");
+  d.classList.add("on");
+  d.innerHTML = `<h4 style="font-size:15px;letter-spacing:2px;margin-bottom:10px">${r.name} · 阅读顺序</h4>
+    <ol>${r.ids.map((cid,i)=>{
+      const c = CHAPTERS.find(x=>x.id===cid);
+      return `<li><b>${i+1}</b>《${c.title}》<span>${c.type} · ${c.oneLine.split("，")[0]}</span></li>`;
+    }).join("")}</ol>
+    <p class="note" style="margin-top:12px">点击下方按钮，按这条路线从第一篇开始。</p>
+    <button class="btn primary" style="margin-top:10px" onclick="startRoute('${id}')">从第一篇开始读</button>`;
+}
+function startRoute(id){
+  const r = ROUTES.find(x=>x.id===id);
+  state.ch = CHAPTERS.findIndex(c=>c.id===r.ids[0]);
+  location.hash = "read";
+}
+
+/* ============================================================
+   精读
+   ============================================================ */
+function renderChList(){
+  $("#chList").innerHTML = CHAPTERS.map((c,i)=>`
+    <li data-i="${i}" class="${state.ch===i?'on':''} ${store.read.includes(c.id)?'done':''}">
+      <span class="num">${String(i+1).padStart(2,"0")}</span>
+      <span>${c.title}</span>
+      <span class="dot"></span>
+    </li>`).join("");
+  $$("#chList li").forEach(li=>{
+    li.onclick = ()=>{ state.ch = +li.dataset.i; renderChapter(); };
+  });
+}
+
+function renderChapter(){
+  renderChList();
+  const c = CHAPTERS[state.ch];
+  const idx = state.ch;
+  const isRead = store.read.includes(c.id);
+  const body = `
+    <div class="ch-head">
+      <div class="ch-kicker">第${cn[idx+1]}篇 · 写于 ${c.date} · ${c.place}</div>
+      <div class="ch-title">${c.title}</div>
+      <div class="ch-meta">
+        <span class="chip">${c.type}</span>
+        <span class="chip hot">${c.hot}</span>
+        ${isRead?'<span class="chip">✓ 已读</span>':''}
+      </div>
+      <div class="ch-oneline"><b>一句话主旨：</b>${c.oneLine}</div>
+    </div>
+
+    <div class="panel">
+      <h4>写作背景</h4>
+      <p>${c.background}</p>
+    </div>
+
+    <div class="panel">
+      <h4>结构脉络</h4>
+      <ol class="steps">${c.structure.map(s=>`<li>${s}</li>`).join("")}</ol>
+    </div>
+
+    <div class="panel">
+      <h4>关键情节</h4>
+      <ol class="steps">${c.plot.map(s=>`<li>${s}</li>`).join("")}</ol>
+    </div>
+
+    <div class="panel">
+      <h4>人物</h4>
+      <div class="person-row">
+        ${c.figures.map(f=>`<div class="person-pill" data-p="${esc(f.name)}"><b>${esc(f.name)}</b><span>${esc(f.role)}</span></div>`).join("")}
+      </div>
+    </div>
+
+    <div class="panel">
+      <h4>名句摘录</h4>
+      ${c.quotes.map(q=>`<div class="quote">“${q.text}”<span class="src">${q.note}</span></div>`).join("")}
+    </div>
+
+    <div class="panel">
+      <h4>主题关键词</h4>
+      <div class="themes">${c.themes.map(t=>`<span class="theme-tag">${t}</span>`).join("")}</div>
+      <div class="teach" style="margin-top:16px"><b>考试视角：</b>${c.teach}</div>
+    </div>
+
+    <div class="panel">
+      <h4>想一想</h4>
+      <ul class="think">
+        ${c.questions.map((q,i)=>`<li><i>Q${i+1}</i><span>${q}</span></li>`).join("")}
+      </ul>
+      <p class="note" style="margin-top:10px">先自己组织答案，再对照上文的结构与名句批注。答题要“观点＋原文依据”。</p>
+    </div>
+
+    <div class="ch-nav">
+      <button class="btn" id="prevCh" ${idx===0?"disabled":""}>← 上一篇</button>
+      <button class="btn ${isRead?"":"primary"}" id="markRead">${isRead?"✓ 已读，取消标记":"标记为已读"}</button>
+      <button class="btn" id="nextCh" ${idx===9?"disabled":""}>下一篇 →</button>
+    </div>
+
+    <div class="panel" style="margin-top:16px">
+      <h4>随手记</h4>
+      <textarea id="noteArea" placeholder="写下你的疑问、批注或答题要点……（自动保存在本机）"
+        style="width:100%;min-height:110px;border:1px solid var(--line);border-radius:4px;background:#fff;padding:12px 14px;font-family:inherit;font-size:14px;line-height:1.9;color:var(--ink2);resize:vertical;outline:none"></textarea>
+      <div class="note" style="margin-top:8px">仅保存在当前浏览器，换设备不会同步。</div>
+    </div>
+  `;
+  $("#chBody").innerHTML = body;
+
+  // 笔记
+  const ta = $("#noteArea");
+  try{ ta.value = (getNotes()[c.id]||""); }catch(e){}
+  ta.oninput = ()=>{ const n=getNotes(); n[c.id]=ta.value; saveNotes(n); };
+
+  $$("#chBody .person-pill").forEach(p=>{
+    p.onclick = ()=> openPerson(p.dataset.p);
+  });
+  $("#prevCh").onclick = ()=>{ state.ch = Math.max(0, state.ch-1); renderChapter(); };
+  $("#nextCh").onclick = ()=>{ state.ch = Math.min(9, state.ch+1); renderChapter(); };
+  $("#markRead").onclick = ()=>{
+    if(store.read.includes(c.id)) store.read = store.read.filter(x=>x!==c.id);
+    else store.read.push(c.id);
+    save(); updateProgress(); renderChapter();
+  };
+}
+
+const NKEY = "zhxs_notes_v1";
+function getNotes(){ try{ return JSON.parse(localStorage.getItem(NKEY)||"{}"); }catch(e){ return {}; } }
+function saveNotes(n){ try{ localStorage.setItem(NKEY, JSON.stringify(n)); }catch(e){} }
+
+/* ============================================================
+   人物图谱
+   ============================================================ */
+function renderGraph(){
+  const W=1000,H=460;
+  const cx=500,cy=228;
+  const nodes = [
+    {n:"阿长",x:210,y:118,a:"怀念"},
+    {n:"寿镜吾",x:790,y:110,a:"敬重"},
+    {n:"藤野先生",x:880,y:250,a:"敬仰"},
+    {n:"范爱农",x:735,y:392,a:"痛惜"},
+    {n:"父亲",x:265,y:392,a:"愧疚"},
+    {n:"衍太太",x:120,y:270,a:"厌恶"},
+    {n:"无常",x:500,y:408,a:"亲近"}
+  ];
+  let g = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
+  g += `<defs><radialGradient id="cg" cx="50%" cy="50%"><stop offset="0%" stop-color="#fbf7ee"/><stop offset="100%" stop-color="#f0e8d8"/></radialGradient></defs>`;
+  g += `<circle cx="${cx}" cy="${cy}" r="150" fill="url(#cg)" stroke="#e6dcc6"/>`;
+  nodes.forEach(n=>{
+    g += `<line x1="${cx}" y1="${cy}" x2="${n.x}" y2="${n.y}" stroke="#d8cbb2" stroke-width="1.4"/>`;
+    const mx=(cx+n.x)/2, my=(cy+n.y)/2;
+    g += `<text x="${mx}" y="${my-6}" fill="#8a7f6d" font-size="12" text-anchor="middle" letter-spacing="1">${n.a}</text>`;
+  });
+  // 中心
+  g += `<circle cx="${cx}" cy="${cy}" r="46" fill="#9c2b24"/>`;
+  g += `<text x="${cx}" y="${cy-4}" fill="#fff" font-size="22" text-anchor="middle" letter-spacing="2">我</text>`;
+  g += `<text x="${cx}" y="${cy+20}" fill="rgba(255,255,255,.75)" font-size="11" text-anchor="middle">叙述者</text>`;
+  nodes.forEach(n=>{
+    g += `<g class="gnode" data-n="${n.n}" style="cursor:pointer">
+      <circle cx="${n.x}" cy="${n.y}" r="38" fill="#fbf7ee" stroke="#c9b99a" stroke-width="1.4"/>
+      <text x="${n.x}" y="${n.y+5}" fill="#231f1a" font-size="13" text-anchor="middle">${n.n}</text>
+    </g>`;
+  });
+  g += `<text x="24" y="32" fill="#a09889" font-size="12" letter-spacing="2">以“我”为圆心的人物关系网</text>`;
+  g += `</svg>`;
+  $("#graph").innerHTML = g;
+  $$(".gnode").forEach(nd=>{
+    nd.onclick = ()=> openPerson(nd.dataset.n);
+  });
+}
+
+function renderPersons(){
+  if(!$("#personCards").innerHTML){
+    $("#personCards").innerHTML = PERSONS.map(p=>`
+      <div class="pcard" data-n="${p.name}">
+        <div class="top">
+          <div class="avatar">${p.letter}</div>
+          <div><h5>${p.name}</h5><div class="role">${p.role}</div></div>
+        </div>
+        <div class="attr">${p.attr.map(a=>`<span class="attr-t">${a}</span>`).join("")}</div>
+        <p>${p.text}</p>
+        <div class="rel">${p.rel}</div>
+      </div>`).join("");
+    $$(".pcard").forEach(c=>{ c.onclick = ()=> openPerson(c.dataset.n); });
+  }
+  renderGraph();
+}
+
+function openPerson(name){
+  const p = PERSONS.find(x=>x.name===name);
+  if(!p){
+    // 章节人物 pill 可能不是档案里的
+    openModal(`<h4>${esc(name)}</h4><div class="sub">本篇人物</div><p>此人物未收录进核心档案，可在对应篇目的“关键情节”中查看其言行。</p>`);
+    return;
+  }
+  openModal(`
+    <h4>${p.name}</h4>
+    <div class="sub">${p.role} · 见第 ${p.chapter} 篇</div>
+    <p><b>人物速写：</b>${p.text}</p>
+    <p style="margin-top:12px"><b>作者情感：</b>${p.rel}</p>
+    <p style="margin-top:12px;color:var(--ink3);font-size:13px">性格标签：${p.attr.join(" / ")}</p>
+  `);
+}
+
+/* 弹层 */
+function openModal(html){
+  $("#modalBody").innerHTML = html;
+  $("#modal").classList.add("on");
+}
+$("#modalClose").onclick = ()=> $("#modal").classList.remove("on");
+$("#modal").onclick = e=>{ if(e.target.id==="modal") $("#modal").classList.remove("on"); };
+
+/* ============================================================
+   意象卡
+   ============================================================ */
+function renderObjects(){
+  $("#objCards").innerHTML = OBJECTS.map((o,i)=>`
+    <div class="flip" data-i="${i}">
+      <div class="flip-in">
+        <div class="face">
+          <div class="big">${String(i+1).padStart(2,"0")}</div>
+          <h5>${o.name}</h5>
+          <div class="from">${o.from}</div>
+          <div style="font-size:13.5px;color:var(--ink2);margin-top:10px;line-height:1.85">${o.front}</div>
+          <div class="hint">点击查看象征 →</div>
+        </div>
+        <div class="face back">
+          <div class="from" style="margin-bottom:8px">${o.name} · 象征</div>
+          <p>${o.back}</p>
+          <div class="hint">← 点击返回</div>
+        </div>
+      </div>
+    </div>`).join("");
+  $$(".flip").forEach(f=>{
+    f.onclick = ()=> f.classList.toggle("on");
+  });
+}
+
+/* ============================================================
+   第一关：人事配对
+   ============================================================ */
+const pairState = {sel:null, matched:0};
+function shuffle(a){ return a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]); }
+let rightOrder = shuffle([0,1,2,3,4,5]);
+
+function renderPair(){
+  pairState.sel=null; pairState.matched=0;
+  rightOrder = shuffle([0,1,2,3,4,5]);
+  $("#pairLeft").innerHTML = `<div class="pair-head">人物</div>` + PAIRS.map((p,i)=>
+    `<button class="pair-item" data-l="${i}">${p.l}</button>`).join("");
+  $("#pairRight").innerHTML = `<div class="pair-head">典型事件</div>` + rightOrder.map(i=>
+    `<button class="pair-item" data-r="${i}">${PAIRS[i].r}</button>`).join("");
+  $("#pairScore").textContent = 0;
+
+  $$("#pairLeft .pair-item").forEach(b=>{
+    b.onclick = ()=>{
+      if(b.classList.contains("ok")) return;
+      $$("#pairLeft .pair-item").forEach(x=>x.classList.remove("sel"));
+      b.classList.add("sel");
+      pairState.sel = +b.dataset.l;
+    };
+  });
+  $$("#pairRight .pair-item").forEach(b=>{
+    b.onclick = ()=>{
+      if(b.classList.contains("ok") || pairState.sel===null) return;
+      const ri = +b.dataset.r;
+      const left = $(`#pairLeft .pair-item[data-l="${pairState.sel}"]`);
+      if(ri === pairState.sel){
+        left.classList.remove("sel"); left.classList.add("ok");
+        b.classList.add("ok");
+        pairState.matched++;
+        $("#pairScore").textContent = pairState.matched;
+        pairState.sel = null;
+        store.pairBest = Math.max(store.pairBest, pairState.matched); save();
+        if(pairState.matched===6){
+          setTimeout(()=>openModal(`<h4>第一关通过</h4><div class="sub">人事配对 · 6/6</div><p>记住这张对应表：阿长—买书；寿镜吾—诵读；藤野—改讲义；范爱农—反对发电报；衍太太—造谣；父亲—逼背书。人物题的答案，往往就藏在这些“唯一事件”里。</p>`),260);
+        }
+      }else{
+        b.classList.add("bad");
+        setTimeout(()=>b.classList.remove("bad"),420);
+      }
+    };
+  });
+}
+$("#pairReset").onclick = renderPair;
+
+/* ============================================================
+   第二关：情节排序
+   ============================================================ */
+const sortState = {group:0, step:0, locked:false};
+function renderSort(gi){
+  sortState.group = gi; sortState.step = 0; sortState.locked=false;
+  const g = SORTS[gi];
+  $("#sortScore").textContent = 0;
+  // 打乱显示，但保留原始顺序索引
+  const order = shuffle(g.items.map((_,i)=>i));
+  $("#sortList").innerHTML = `
+    <div style="font-size:13px;color:var(--ink3);margin-bottom:6px">当前题目：《${g.title}》 · 第 ${gi+1}/${SORTS.length} 组</div>
+    ` + order.map((i,k)=>`
+      <div class="sort-item" data-i="${i}">
+        <span class="idx">${"ABCDEFGH"[k]}</span>
+        <span>${g.items[i]}</span>
+      </div>`).join("");
+  $$("#sortList .sort-item").forEach(el=>{
+    el.onclick = ()=>{
+      if(el.classList.contains("ok") || sortState.locked) return;
+      const i = +el.dataset.i;
+      if(i === sortState.step){
+        el.classList.add("ok");
+        el.querySelector(".idx").textContent = sortState.step + 1;
+        sortState.step++;
+        $("#sortScore").textContent = sortState.step;
+        store.sortDone = Math.max(store.sortDone||0, (gi+1)*(sortState.step===g.items.length?1:0)); save();
+        if(sortState.step === g.items.length){
+          sortState.locked = true;
+          if(gi < SORTS.length-1){
+            setTimeout(()=>{
+              openModal(`<h4>《${g.title}》排序完成</h4><div class="sub">共 ${g.items.length} 步</div><p>顺序即叙事顺序。注意鲁迅常把“最期待的时刻”放在前面，把“落空”放在最后——落差就是主题。</p>`);
+              renderSort(gi+1);
+            },900);
+          }else{
+            setTimeout(()=>openModal(`<h4>第二关通过</h4><div class="sub">情节排序 · 全部完成</div><p>你已经掌握了两篇最常考的顺序：《五猖会》的“盼—逼—背—冷”，《从百草园到三味书屋》的“园—传说—捕鸟—入学—书屋”。</p>`),400);
+          }
+        }
+      }else{
+        el.classList.add("bad");
+        setTimeout(()=>el.classList.remove("bad"),420);
+      }
+    };
+  });
+}
+$("#sortReset").onclick = ()=> renderSort(0);
+
+/* ============================================================
+   第三关：捉反语
+   ============================================================ */
+let ironyAnswered = 0;
+function renderIrony(){
+  ironyAnswered = 0;
+  $("#ironyScore").textContent = 0;
+  $("#ironyList").innerHTML = IRONYS.map((q,qi)=>`
+    <div style="background:var(--paper2);border:1px solid var(--line);border-radius:6px;padding:18px 20px;margin-bottom:14px">
+      <div style="font-size:13px;color:var(--red);letter-spacing:1px;margin-bottom:8px">第 ${qi+1} 题</div>
+      <div style="font-size:15px;line-height:1.9;margin-bottom:12px">${q.q}</div>
+      <div class="opts">
+        ${q.opts.map((o,oi)=>`<button class="opt" data-q="${qi}" data-o="${oi}"><span class="k">${"ABCD"[oi]}</span><span>${o}</span></button>`).join("")}
+      </div>
+      <div class="explain" id="ex-${qi}">${q.fb}</div>
+    </div>`).join("");
+
+  $$("#ironyList .opt").forEach(btn=>{
+    btn.onclick = ()=>{
+      const qi = +btn.dataset.q, oi = +btn.dataset.o;
+      const q = IRONYS[qi];
+      if($(`#ex-${qi}`).classList.contains("on")) return;
+      if(oi === q.a){
+        btn.classList.add("ok");
+        $("#ex-"+qi).classList.add("on");
+        ironyAnswered++;
+        $("#ironyScore").textContent = ironyAnswered;
+        store.ironyDone = ironyAnswered; save();
+        if(ironyAnswered===IRONYS.length){
+          setTimeout(()=>openModal(`<h4>第三关通过</h4><div class="sub">捉反语 · 4/4</div><p>判断反语的三条线索：①褒词贬用（“标致”“伟大”用在丑处）；②语气轻飘（“无非”“确也”）；③对象是“正人君子”之流。见褒词先别急，先看它落在谁身上。</p>`),350);
+        }
+      }else{
+        btn.classList.add("bad");
+        setTimeout(()=>btn.classList.remove("bad"),500);
+        $("#ex-"+qi).classList.add("on");
+      }
+    };
+  });
+}
+$("#ironyReset").onclick = renderIrony;
+
+$("#gameTabs").addEventListener("click", e=>{
+  const b = e.target.closest("button[data-g]");
+  if(!b) return;
+  $$("#gameTabs button").forEach(x=>x.classList.toggle("on", x===b));
+  $$(".game").forEach(g=>g.classList.toggle("on", g.id==="g-"+b.dataset.g));
+});
+
+/* ============================================================
+   考点
+   ============================================================ */
+const EXAM = [
+{
+  t:"一、文学常识速记",
+  html:`
+  <table>
+    <tr><th>项目</th><th>内容</th></tr>
+    <tr><td>作者</td><td>鲁迅，原名周树人，字豫才，浙江绍兴人</td></tr>
+    <tr><td>体裁</td><td>回忆性散文集（鲁迅唯一一部散文集）</td></tr>
+    <tr><td>原名</td><td>《旧事重提》</td></tr>
+    <tr><td>篇数</td><td>正文 10 篇，另有《小引》《后记》</td></tr>
+    <tr><td>写作时间</td><td>1926 年：前五篇写于北京，后五篇写于厦门；《小引》《后记》作于广州</td></tr>
+    <tr><td>结集出版</td><td>1928 年，未名社</td></tr>
+    <tr><td>书名含义</td><td>早上的花傍晚拾起，喻中年回望童年旧事</td></tr>
+  </table>
+  <p class="note">易错：《社戏》《故乡》是小说，收在《呐喊》，不属于本书；《从百草园到三味书屋》《藤野先生》是散文，属本书。</p>
+  `
+},
+{
+  t:"二、十篇一句话（速记表）",
+  html:`
+  <table>
+    <tr><th>篇目</th><th>核心内容</th><th>关键词</th></tr>
+    ${CHAPTERS.map(c=>`<tr><td>${c.title}</td><td>${c.oneLine}</td><td>${c.themes[0]}</td></tr>`).join("")}
+  </table>
+  <p class="note">背不下全文时，先背这张表：一篇一个“人/事＋情感”。</p>
+  `
+},
+{
+  t:"三、人物形象与事件对应",
+  html:`
+  <table>
+    <tr><th>人物</th><th>性格</th><th>典型事件</th></tr>
+    <tr><td>阿长</td><td>善良、朴实、迷信、唠叨</td><td>买《山海经》、元旦说“恭喜”、踩死隐鼠</td></tr>
+    <tr><td>寿镜吾</td><td>方正、质朴、博学、迂执</td><td>入神诵读、宽容后园玩耍</td></tr>
+    <tr><td>藤野先生</td><td>严谨、真诚、无民族偏见</td><td>改讲义、纠解剖图、关心解剖实习、问裹脚</td></tr>
+    <tr><td>范爱农</td><td>孤傲、耿直、不通世故</td><td>反对发电报、辛亥后做监学、落水而死</td></tr>
+    <tr><td>父亲</td><td>严厉、旧式家长</td><td>逼背《鉴略》、病中受庸医耽误</td></tr>
+    <tr><td>衍太太</td><td>伪善、爱看热闹、造谣</td><td>怂恿孩子胡闹、散播偷首饰流言</td></tr>
+  </table>
+  <p class="note">答题公式：性格词 ＋ 原文事件 ＋ 作者情感，三者缺一不可。</p>
+  `
+},
+{
+  t:"四、常考句段赏析",
+  html:`
+  <div class="q">“不必说碧绿的菜畦，光滑的石井栏，高大的皂荚树，紫红的桑葚；也不必说鸣蝉在树叶里长吟……”</div>
+  <p><b>赏析：</b>用“不必说……也不必说……”的句式：前两句先静后动，都从略写；紧接的“单是……”才转入细写。视觉与听觉结合，色彩鲜明（碧绿、紫红），把百草园的生机写得扑面而来，为下文“乐园”定调。</p>
+  <div class="q">“我至今一想起，还诧异我的父亲何以要在那时候叫我来背书。”</div>
+  <p><b>赏析：</b>不直接控诉，用“诧异”收束。孩子的不解，比愤怒更有力：它说明这种伤害在当时被视为“正常”，从而把批判指向整个教育方式。</p>
+  <div class="q">“仁厚黑暗的地母呵，愿在你怀里永安她的魂灵！”</div>
+  <p><b>赏析：</b>由叙事转入抒情，用“地母”而非“上天”，呼应阿长卑微的底层身份；呼告句式把怀念推向高潮，收束全篇。</p>
+  <div class="q">“他的性格，在我的眼里和心里是伟大的，虽然他的姓名并不为许多人所知道。”</div>
+  <p><b>赏析：</b>“伟大”与“不为人知”构成张力：真正的伟大不靠名声，而靠人格。这句也是全文的抒情支点。</p>
+  `
+},
+{
+  t:"五、四类题答题模板",
+  html:`
+  <div class="q">1. 概括题：请概括某篇写了哪几件事。</div>
+  <p><b>模板：</b>按“首先—接着—然后—最后”分点，每点用“人物＋动作＋结果”的短句，不抄原文长句。例：《藤野先生》四件事——添改讲义、纠正解剖图、关心解剖实习、了解女人裹脚。</p>
+  <div class="q">2. 人物形象题：结合原文分析某某的性格。</div>
+  <p><b>模板：</b>性格词（1个）＋原文事件（1个）＋分析（1句）。至少写两点，两点之间用递进句式（“不仅……而且……”），不要贴标签。例：阿长善良——不识字却记着“我”想要《山海经》，走几家书铺买回，可见她把孩子的愿望放在心上。</p>
+  <div class="q">3. 句段作用题：某段在文中有什么作用？</div>
+  <p><b>模板：</b>内容上（写了什么、表现什么）＋结构上（承上/启下/伏笔/对比/点题）＋情感上（抒发什么）。三段式，缺一段扣分。</p>
+  <div class="q">4. 主旨探究题：结合全文谈你的理解。</div>
+  <p><b>模板：</b>表层（写了什么人或事）＋深层（批判什么/怀念什么）＋情感态度（温情与冷峻并存）。结尾一定回到“朝花夕拾”的双重性：回忆是暖的，审视是冷的。</p>
+  `
+},
+{
+  t:"六、易错点清单",
+  html:`
+  <p>① 把《朝花夕拾》说成“小说集”——错，是散文集。</p>
+  <p>② 把《社戏》《故乡》算进本书——错，它们属《呐喊》。</p>
+  <p>③ 认为《狗·猫·鼠》只是写动物——错，通篇借物讽人。</p>
+  <p>④ 认为《从百草园到三味书屋》只是批判私塾——偏，先生有可敬可爱的一面，文章是“自由与规矩”的对照，不是单向批判。</p>
+  <p>⑤ 认为《藤野先生》只写师恩——不全，还有匿名信、看电影事件与弃医从文，师恩与爱国两条线交织。</p>
+  <p>⑥ 把“正人君子”当作褒义词——错，在本书中多含讽刺。</p>
+  `
+},
+{
+  t:"七、艺术特色总述（答“好在哪”用）",
+  html:`
+  <p><b>1. 双重视角。</b>文中有两个“我”：童年的“我”在感受，成年的“我”在评判。孩子觉得“好玩”“害怕”，大人知道那意味着什么。两重声音叠在一起，就产生了反讽的张力。</p>
+  <p><b>2. 白描写人。</b>不作铺排，几笔抓住特征：“眼球白多黑少，看人总像在渺视”（范爱农）、“高而瘦，须发都花白了，还戴着大眼镜”（寿镜吾）。形似之外，性格也出来了。</p>
+  <p><b>3. 反语。</b>褒词贬用是常用手法：“实在标致极了”“正人君子”“公理”“正义”的旗子。判断时要看对象与语境，不能见褒词就当赞美；《阿长》里的“伟大的神力”是孩子真心的赞叹，不是反语。</p>
+  <p><b>4. 以小见大。</b>一本画书、一次背书、一对蟋蟀、一张讲义，都是小事；小事背后是孝道、教育、医术、国民性。切口越小，批判越准。</p>
+  <p><b>5. 对比结构。</b>百草园与三味书屋、阿长前后、五猖会前后的心情、阴间无常与阳间公理，都靠对照立起来。</p>
+  <p><b>6. 叙事、抒情、议论结合。</b>多数篇目以叙事为主，结尾转入抒情（《阿长》）或议论（《藤野先生》），把个人记忆提到公共层面。</p>
+  <p class="note">答题用法：问“艺术特色”时，先点名手法，再举一句原文，最后说表达效果，三段缺一不可。</p>
+  `
+}
+];
+
+function renderExam(){
+  $("#accBox").innerHTML = EXAM.map((e,i)=>`
+    <div class="acc-item ${i===0?"open":""}">
+      <button class="acc-head">
+        <span>${e.t}</span>
+        <span class="sign">＋</span>
+      </button>
+      <div class="acc-body">${e.html}</div>
+    </div>`).join("");
+  $$(".acc-head").forEach(h=>{
+    h.onclick = ()=> h.parentElement.classList.toggle("open");
+  });
+}
+
+/* ============================================================
+   测试
+   ============================================================ */
+function pickQuestions(n){
+  const idx = shuffle(QUIZ.map((_,i)=>i)).slice(0,n);
+  return idx.map(i=>QUIZ[i]);
+}
+function startQuiz(){
+  state.quiz = pickQuestions(10);
+  state.qi = 0;
+  state.qAns = null;
+  state.correct = 0;
+  renderQuiz();
+}
+function renderQuiz(){
+  const box = $("#quizBox");
+  if(!state.quiz.length){ startQuiz(); return; }
+  if(state.qi >= state.quiz.length){ renderResult(); return; }
+  const q = state.quiz[state.qi];
+  const pct = Math.round(state.qi/state.quiz.length*100);
+  box.innerHTML = `
+    <div class="quiz-top">
+      <div class="qno">第 <b>${state.qi+1}</b> / ${state.quiz.length} 题</div>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <div class="score">错题本 <b>${store.wrong.length}</b></div>
+    </div>
+    <div class="qtext">${q.q}</div>
+    <div class="opts" id="qOpts">
+      ${q.o.map((o,i)=>`<button class="opt" data-i="${i}"><span class="k">${"ABCD"[i]}</span><span>${o}</span></button>`).join("")}
+    </div>
+    <div class="explain" id="qEx"><b>解析：</b>${q.e}</div>
+    <div class="quiz-actions">
+      <button class="btn primary" id="nextQ" style="display:none">${state.qi===state.quiz.length-1?"查看结果":"下一题"} →</button>
+    </div>`;
+  $$("#qOpts .opt").forEach(b=>{
+    b.onclick = ()=>{
+      if(state.qAns!==null) return;
+      const i = +b.dataset.i;
+      state.qAns = i;
+      const ok = i===q.a;
+      if(ok) state.correct = (state.correct||0)+1;
+      $$("#qOpts .opt").forEach(x=>{
+        const xi=+x.dataset.i;
+        if(xi===q.a) x.classList.add("ok");
+        else if(xi===i) x.classList.add("bad");
+      });
+      $("#qEx").classList.add("on");
+      $("#nextQ").style.display = "inline-flex";
+      if(!ok){
+        if(!store.wrong.some(w=>w.q===q.q)) store.wrong.push({q:q.q, a:q.o[q.a], e:q.e});
+        save();
+      }
+      const wEl = $(".quiz-top .score b");
+      if(wEl) wEl.textContent = store.wrong.length;
+    };
+  });
+  $("#nextQ").onclick = ()=>{
+    state.qi++;
+    state.qAns=null;
+    if(state.qi >= state.quiz.length) state.correctLast = state.correct||0;
+    renderQuiz();
+  };
+}
+function renderResult(){
+  $("#quizBox").innerHTML = `
+    <div class="result">
+      <div class="big">${state.correctLast||0}<small> / 10</small></div>
+      <h3>本轮完成</h3>
+      <p>${(state.correctLast||0)>=8?"基础扎实，可以去抠答题语言了。":(state.correctLast||0)>=5?"大体掌握，重点回看错题涉及的人物与情节。":"建议先过一遍十篇精读，再来测试。"}</p>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap">
+        <button class="btn primary" id="againQ">再来一轮</button>
+        <button class="btn" id="toRead">回到精读</button>
+      </div>
+      ${store.wrong.length?`
+      <div class="wrong-list">
+        <h4 style="font-size:15px;letter-spacing:2px;margin-bottom:12px">错题本（累计 ${store.wrong.length} 条）</h4>
+        ${store.wrong.slice(-10).reverse().map(w=>`
+          <div class="wrong-item"><b>${w.q}</b>正确答案：${w.a}<br>${w.e}</div>`).join("")}
+        <button class="btn ghost" id="clearWrong" style="margin-top:8px">清空错题本</button>
+      </div>`:""}
+    </div>`;
+  $("#againQ").onclick = ()=> startQuiz();
+  $("#toRead").onclick = ()=>{ location.hash="read"; };
+  const cw = $("#clearWrong");
+  if(cw) cw.onclick = ()=>{ store.wrong=[]; save(); renderResult(); };
+}
+
+/* ============================================================
+   初始化 + 路由
+   ============================================================ */
+function init(){
+  renderTimeline();
+  renderMood();
+  renderRoutes();
+  renderChList();
+  renderChapter();
+  renderObjects();
+  renderExam();
+  renderPair();
+  renderSort(0);
+  renderIrony();
+  startQuiz();
+  updateProgress();
+}
+
+window.addEventListener("hashchange", ()=>{
+  const v = location.hash.replace("#","") || "home";
+  switchView(v);
+});
+
+document.addEventListener("keydown", e=>{
+  if(e.key==="Escape") $("#modal").classList.remove("on");
+  if(state.view==="read"){
+    if(e.key==="ArrowLeft" && state.ch>0){ state.ch--; renderChapter(); }
+    if(e.key==="ArrowRight" && state.ch<9){ state.ch++; renderChapter(); }
+  }
+});
+
+init();
+switchView(location.hash.replace("#","") || "home");
+</script>
+</body>
+</html>
