@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3f5fa">
+<title>学霸潜质测评 · 20 题</title>
+<style>
+:root{
+  --ink:#241F33;
+  --paper:#FFF7E8;
+  --purple:#7B5CD6;
+  --purple-d:#5B3EAF;
+  --red:#D9484F;
+  --red-d:#B13138;
+  --yellow:#FFCB4D;
+  --mint:#78D9BD;
+  --blue:#7CC4F5;
+  --pink:#FFB4C6;
+  --paper-shadow:#E9DCC2;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  color:var(--ink);
+  background-color:var(--paper);
+  background-image:radial-gradient(rgba(36,31,51,.10) 1.3px,transparent 1.3px);
+  background-size:17px 17px;
+  -webkit-font-smoothing:antialiased;
+  font-size:16px;
+  min-height:100vh;
+}
+#app{position:relative;z-index:1;max-width:540px;margin:0 auto;padding:0 18px calc(30px + env(safe-area-inset-bottom))}
+
+/* ---------- 背景涂鸦：清华二校门 / 北大博雅塔 ---------- */
+.doodle{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.doodle svg{position:absolute}
+.d-gate{top:-6px;left:-44px;width:152px;opacity:.2}
+.d-cloud{top:16%;right:-34px;width:124px;opacity:.45}
+.d-spark{top:46%;left:-18px;width:64px;opacity:.35}
+
+/* ---------- 按钮 ---------- */
+.btn{
+  display:block;width:100%;border:2.5px solid var(--ink);border-radius:16px;padding:15px;
+  font-size:17px;font-weight:800;font-family:inherit;cursor:pointer;
+  transition:transform .08s ease,box-shadow .08s ease;
+}
+.btn.primary{color:#fff;background:var(--purple);box-shadow:5px 5px 0 var(--ink)}
+.btn.ghost{color:var(--ink);background:#fff;box-shadow:4px 4px 0 #E3D5B9;font-weight:700}
+.btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--ink)}
+.btn.mt{margin-top:12px}
+.fine{font-size:12.5px;color:#95836A;line-height:1.7;margin:14px 2px 0}
+
+/* ---------- 首页 ---------- */
+.intro{padding-top:20px}
+.tagline{
+  display:inline-block;font-size:12.5px;font-weight:800;color:#fff;background:var(--red);
+  border:2px solid var(--ink);border-radius:999px;padding:5px 13px;margin-bottom:12px;
+  box-shadow:2.5px 2.5px 0 var(--ink);transform:rotate(-2deg)
+}
+.scene{display:block;width:100%;height:auto;margin:0 0 4px}
+.caption{font-size:11.5px;color:#9A876C;text-align:center;margin:0 0 16px;letter-spacing:.02em}
+.intro h1{font-size:29px;line-height:1.4;margin:0 0 14px;letter-spacing:-.5px;font-weight:800}
+.intro h1 em{font-style:normal;color:var(--purple-d);padding:0 2px;
+  background:linear-gradient(transparent 58%,var(--yellow) 58%,var(--yellow) 94%,transparent 94%)}
+.intro h1 em.bad{color:var(--red-d);
+  background:linear-gradient(transparent 58%,var(--pink) 58%,var(--pink) 94%,transparent 94%)}
+.intro .lead{font-size:14.5px;line-height:1.8;color:#5F5342;margin:0 0 22px}
+.flow{display:flex;flex-direction:column;gap:10px;margin-bottom:26px}
+.flow .row{
+  display:flex;gap:11px;align-items:flex-start;background:#fff;border:2px solid var(--ink);
+  border-radius:15px;padding:12px 14px;box-shadow:3px 4px 0 var(--paper-shadow)
+}
+.flow .dot{
+  flex:0 0 25px;height:25px;border-radius:8px;background:var(--yellow);border:2px solid var(--ink);
+  color:var(--ink);font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;
+  transform:rotate(-4deg)
+}
+.flow .txt{font-size:13.5px;line-height:1.65;color:#54493A}
+.flow .txt b{color:var(--ink);display:block;margin-bottom:1px}
+
+/* ---------- 答题页 ---------- */
+.qhead{
+  position:sticky;top:0;z-index:10;padding:10px 0 9px;
+  background:var(--paper);border-bottom:2px dashed #E2D3B6
+}
+.qhead .top{display:flex;align-items:center;gap:11px;margin-bottom:8px}
+.back{
+  width:32px;height:32px;flex:0 0 32px;border-radius:50%;border:2px solid var(--ink);background:#fff;
+  color:var(--ink);font-size:16px;line-height:1;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-family:inherit;padding:0;box-shadow:2px 2px 0 var(--paper-shadow)
+}
+.back[disabled]{opacity:.4;pointer-events:none}
+.count{flex:1;font-size:13px;color:#8C7B62}
+.count b{color:var(--purple-d);font-size:16px;font-weight:800}
+.pbar{height:13px;border:2px solid var(--ink);border-radius:10px;background:#fff;overflow:hidden;padding:2px}
+.pbar .fill{height:100%;border-radius:6px;background:var(--purple);transition:width .35s ease}
+
+.card{
+  position:relative;background:#fff;border:2.5px solid var(--ink);border-radius:20px;
+  padding:20px 16px 16px;box-shadow:4px 5px 0 var(--paper-shadow);margin-top:12px
+}
+.kind{
+  display:inline-block;font-size:11.5px;color:var(--ink);background:var(--yellow);
+  border:2px solid var(--ink);padding:3px 8px;border-radius:8px;margin-bottom:11px;font-weight:800;
+  transform:rotate(-1.5deg);box-shadow:2px 2px 0 var(--paper-shadow)
+}
+.qtext{font-size:19px;line-height:1.6;font-weight:800;margin:0 0 4px;letter-spacing:-.2px}
+.qhint{font-size:13px;color:#8C7B62;line-height:1.6;margin:8px 0 0}
+.opts{display:flex;flex-direction:column;gap:9px;margin-top:16px}
+.opt{
+  display:flex;align-items:center;gap:11px;width:100%;text-align:left;
+  padding:13px 13px;border-radius:14px;border:2px solid var(--ink);background:#fff;
+  font-size:16px;line-height:1.5;color:var(--ink);font-family:inherit;cursor:pointer;
+  box-shadow:2px 2px 0 #EDE3CE;transition:background .14s,box-shadow .14s,transform .14s
+}
+.opt .badge{
+  flex:0 0 27px;height:27px;border-radius:50%;background:#F2ECDD;border:2px solid var(--ink);
+  color:#6C5E45;font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center
+}
+.opt span{flex:1}
+.opt.sel{background:#FFF0C2;box-shadow:3px 3px 0 var(--ink);transform:translate(-1px,-1px)}
+.opt.sel .badge{background:var(--purple);color:#fff}
+.opt:active{transform:scale(.99)}
+
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.cell{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  padding:11px 4px;border-radius:12px;border:2px solid var(--ink);background:#fff;
+  font-family:inherit;color:var(--ink);cursor:pointer;box-shadow:2px 2px 0 #EDE3CE;
+  transition:background .14s,box-shadow .14s
+}
+.cell span{font-size:14px;line-height:1.2}
+.cell .em{font-size:19px;line-height:1.1}
+.cell.sel{background:var(--yellow);box-shadow:3px 3px 0 var(--ink)}
+.footnote{font-size:12px;color:#9A876C;text-align:center;margin-top:15px;line-height:1.7}
+
+/* ---------- 结果页 ---------- */
+.res{display:flex;flex-direction:column;gap:15px;padding-top:18px}
+.hero{
+  position:relative;overflow:hidden;background:var(--purple);
+  border:2.5px solid var(--ink);border-radius:22px;padding:22px 18px 20px;color:#fff;
+  box-shadow:5px 6px 0 var(--ink)
+}
+.halftone{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.22) 2px,transparent 2px);background-size:13px 13px}
+.heroart{position:absolute;right:-6px;bottom:-16px;width:150px;opacity:.34;pointer-events:none}
+.hero .lb,.hero .num,.hero .zone,.hero p{position:relative;z-index:1}
+.hero .lb{font-size:12.5px;opacity:.9;letter-spacing:.06em;font-weight:700}
+.hero .num{display:flex;align-items:baseline;gap:6px;margin:4px 0 2px}
+.hero .num b{font-size:58px;line-height:1.05;font-weight:800;letter-spacing:-2px;text-shadow:3px 3px 0 rgba(36,31,51,.35)}
+.hero .num span{font-size:13.5px;opacity:.85}
+.hero .zone{
+  display:inline-block;margin-top:6px;font-size:14.5px;font-weight:800;color:var(--ink);
+  background:var(--yellow);border:2.5px solid var(--ink);padding:6px 12px;border-radius:10px;
+  box-shadow:3px 3px 0 rgba(36,31,51,.55);transform:rotate(-1.5deg)
+}
+.hero p{margin:13px 0 0;font-size:13.5px;line-height:1.75;opacity:.96}
+
+.panel{
+  background:#fff;border:2.5px solid var(--ink);border-radius:20px;padding:18px 16px;
+  box-shadow:4px 5px 0 var(--paper-shadow)
+}
+.ptitle{display:flex;align-items:center;gap:8px;margin:0 0 2px;font-size:16px;font-weight:800}
+.ptitle i{display:block;width:5px;height:17px;border-radius:3px;background:var(--red);border:1.5px solid var(--ink)}
+.psub{font-size:12.5px;color:#8C7B62;margin:8px 0 0;line-height:1.7}
+
+.posbar{padding-top:30px;margin-top:6px}
+.track{
+  position:relative;height:18px;border:2.5px solid var(--ink);border-radius:12px;overflow:visible;
+  background:linear-gradient(90deg,#D6DAE4 0%,#D6DAE4 20%,#A9CBF0 20%,#A9CBF0 40%,#86DDC2 40%,#86DDC2 60%,#B49AF5 60%,#B49AF5 80%,#FFC94D 80%,#FFC94D 100%)
+}
+.track .dvd{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);opacity:.85}
+.marker{position:absolute;top:-30px;left:0;transform:translateX(-50%);transition:left 1.2s cubic-bezier(.22,1,.36,1)}
+.marker span{
+  display:block;background:#fff;border:2px solid var(--ink);color:var(--purple-d);
+  font-size:12.5px;font-weight:800;padding:2px 8px;border-radius:9px;
+  box-shadow:2.5px 2.5px 0 var(--ink);white-space:nowrap;text-align:center
+}
+.marker i{display:block;width:3px;height:12px;background:var(--ink);margin:0 auto}
+.ticks{display:flex;margin-top:9px}
+.ticks span{flex:1;text-align:center;font-size:11.5px;color:#A99878;letter-spacing:.02em}
+.ticks span.on{color:var(--purple-d);font-weight:800}
+
+.dims{display:flex;flex-direction:column;gap:14px;margin-top:15px}
+.dim{display:block}
+.dimhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.dimhead span:first-child{font-size:14px;font-weight:800;color:var(--ink)}
+.dimhead .pct{font-size:13px;font-weight:800;color:var(--purple-d)}
+.dimtrack{height:11px;border:2px solid var(--ink);border-radius:9px;background:#F7F1E2;overflow:hidden;margin-top:6px;padding:1px}
+.dimfill{
+  height:100%;border-radius:6px;
+  background:repeating-linear-gradient(45deg,var(--purple) 0 5px,#9578E2 5px 10px);
+  transition:width .9s ease
+}
+.dimnote{font-size:12.5px;color:#8C7B62;line-height:1.65;margin:6px 0 0}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
+.stat{background:#FFFBEE;border:2px solid var(--ink);border-radius:13px;padding:11px 6px;text-align:center;box-shadow:2.5px 2.5px 0 var(--paper-shadow)}
+.stat b{display:block;font-size:18px;font-weight:800;color:var(--purple-d);letter-spacing:-.5px}
+.stat span{display:block;font-size:11.5px;color:#8C7B62;margin-top:2px;line-height:1.4}
+
+.revlist{margin-top:13px;border-radius:15px;overflow:hidden;border:2px solid var(--ink)}
+.rev{border-bottom:2px dashed #EADFC9}
+.rev:last-child{border-bottom:0}
+.revhead{display:flex;align-items:center;gap:10px;padding:11px 11px;background:#fff;cursor:pointer}
+.revhead .num{flex:0 0 25px;font-size:12px;font-weight:800;color:#A99878}
+.revhead .qt{flex:1;font-size:13.5px;line-height:1.45;color:#4A4031;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.revhead .mk{flex:0 0 25px;height:25px;border-radius:50%;border:2px solid var(--ink);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.mk.ok{background:var(--mint);color:#0D5B46}
+.mk.bad{background:var(--pink);color:#8E2331}
+.revbody{display:none;padding:0 11px 13px;background:#fff}
+.rev.open .revbody{display:block}
+.revbody .line{font-size:13px;line-height:1.7;color:#6B5C46;margin:2px 0}
+.revbody .line b{color:var(--ink);font-weight:800}
+.revbody .why{font-size:13px;line-height:1.75;color:#54493A;background:#FFFBEE;border:2px dashed #E9DCC0;border-radius:11px;padding:9px 10px;margin:7px 0 0}
+.revbody .why em{font-style:normal;color:var(--purple-d);font-weight:800}
+
+.persona .chips{display:flex;flex-wrap:wrap;gap:8px;margin:11px 0 4px}
+.chip{
+  font-size:13px;font-weight:800;color:var(--ink);background:#fff;border:2px solid var(--ink);
+  padding:6px 10px;border-radius:9px;box-shadow:2px 2px 0 var(--paper-shadow)
+}
+.chip:nth-child(1){background:#FFF0C2;transform:rotate(-1.5deg)}
+.chip:nth-child(2){background:#E6F7F2;transform:rotate(1.5deg)}
+.persona p{font-size:13.5px;line-height:1.8;color:#54493A;margin:9px 0 0}
+.persona p b{color:var(--ink)}
+
+.tips{display:flex;flex-direction:column;gap:11px;margin-top:13px}
+.tip{display:flex;gap:10px}
+.tip .n{
+  flex:0 0 23px;height:23px;border-radius:7px;background:var(--yellow);border:2px solid var(--ink);
+  color:var(--ink);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;
+  transform:rotate(-4deg)
+}
+.tip .c{flex:1}
+.tip .c b{display:block;font-size:13.5px;color:var(--ink);margin-bottom:3px;font-weight:800}
+.tip .c p{font-size:13px;line-height:1.7;color:#6B5C46;margin:0}
+.actions{margin-top:6px}
+
+/* ---------- 页脚装饰：二校门 + 博雅塔 ---------- */
+.decor{display:flex;flex-direction:column;align-items:center;gap:9px;margin:26px 0 2px}
+.decor .drow{display:flex;align-items:flex-end;justify-content:center;gap:20px}
+.decor .drow svg{display:block}
+.decor .drow svg:nth-of-type(1){width:122px}
+.decor .drow svg:nth-of-type(2){width:76px}
+.decor p{font-size:11.5px;letter-spacing:.06em;color:#B5A287;margin:0;text-align:center}
+</style>
+</head>
+<body>
+<div class="doodle" aria-hidden="true">
+  <svg class="d-gate" viewBox="0 0 152 92" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#C9B79C" stroke-width="2.5">
+      <path d="M8 86 V40 H144 V86"/>
+      <path d="M30 86 V62 a8 8 0 0 1 16 0 V86"/>
+      <path d="M106 86 V62 a8 8 0 0 1 16 0 V86"/>
+      <path d="M62 86 V50 a14 14 0 0 1 28 0 V86"/>
+      <path d="M4 40 H148"/>
+      <path d="M20 29 H132"/>
+    </g>
+  </svg>
+  <svg class="d-cloud" viewBox="0 0 124 70" xmlns="http://www.w3.org/2000/svg">
+    <g fill="#DCEBF7" stroke="#C6DCEB" stroke-width="2">
+      <ellipse cx="34" cy="44" rx="26" ry="16"/>
+      <ellipse cx="76" cy="40" rx="30" ry="20"/>
+      <ellipse cx="102" cy="50" rx="18" ry="11"/>
+    </g>
+  </svg>
+  <svg class="d-spark" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="32,4 37,27 60,32 37,37 32,60 27,37 4,32 27,27" fill="#FFD98E" stroke="#E6B96B" stroke-width="2"/>
+  </svg>
+</div>
+<div id="app"></div>
+
+<script>
+/* ===== 数据：月份 ===== */
+var MONTHS=[
+ {k:'1月',t:'深冬',d:'起步像冬天一样安静，热机完成之后很难被人超越'},
+ {k:'2月',t:'早春',d:'对新鲜事很敏感，换个环境反而更容易进入状态'},
+ {k:'3月',t:'破土',d:'好奇心总走在前面，喜欢先弄懂为什么再动手'},
+ {k:'4月',t:'抽芽',d:'吸收速度快，新东西常常第一遍就能抓住要点'},
+ {k:'5月',t:'舒展',d:'节奏感好，擅长把大任务切成小段一点点吃掉'},
+ {k:'6月',t:'盛夏',d:'短时间爆发力惊人，冲刺阶段比平时强很多'},
+ {k:'7月',t:'烈日',d:'一旦锁定目标就有点不管不顾，专注是你的武器'},
+ {k:'8月',t:'晚夏',d:'看着不紧不慢，其实一直在心里默默复盘'},
+ {k:'9月',t:'开学',d:'天生自带开学免疫力，计划性往往比同学强'},
+ {k:'10月',t:'秋收',d:'擅长把零散的东西攒成体系，越往后越吃香'},
+ {k:'11月',t:'深秋',d:'不太爱表现，底子扎实，关键时刻容易超预期'},
+ {k:'12月',t:'岁末',d:'擅长在最后关头把漏洞补齐，抗压能力很好'}
+];
+
+/* ===== 数据：属相 ===== */
+var ZODIAC=[
+ {e:'🐭',n:'鼠',t:'机敏',d:'反应快，一眼就能抓住关键信息'},
+ {e:'🐮',n:'牛',t:'沉稳',d:'耐得住重复，越枯燥的东西越能磨出成绩'},
+ {e:'🐯',n:'虎',t:'果敢',d:'敢下手，遇到没见过的题也愿意先试一把'},
+ {e:'🐰',n:'兔',t:'灵敏',d:'对细节敏感，容易发现别人漏掉的小陷阱'},
+ {e:'🐲',n:'龙',t:'争胜',d:'骨子里不服输，有对手时状态会明显变好'},
+ {e:'🐍',n:'蛇',t:'冷静',d:'情绪不容易被带跑，难题面前反而更清醒'},
+ {e:'🐴',n:'马',t:'冲劲',d:'启动快推进猛，适合短周期高强度冲刺'},
+ {e:'🐑',n:'羊',t:'温和',d:'不争不抢，但会把每件事老老实实做完'},
+ {e:'🐵',n:'猴',t:'灵巧',d:'路子多，喜欢找巧办法，不爱走标准流程'},
+ {e:'🐔',n:'鸡',t:'条理',d:'天生爱归纳，笔记和错题整理常比同学清楚'},
+ {e:'🐶',n:'狗',t:'忠诚',d:'认准的方法会长期坚持，稳定性是隐藏优势'},
+ {e:'🐷',n:'猪',t:'松弛',d:'心态好，越是关键场合越不容易紧张'}
+];
+
+/* ===== 数据：五个难度档 ===== */
+var TIERS=[
+ {name:'直觉观察',lv:'幼儿园 · 看一眼就知道',w:1},
+ {name:'基础推理',lv:'小学低年级 · 一步就能推',w:1.5},
+ {name:'规律发现',lv:'小学高年级 · 找得到门道',w:2},
+ {name:'抽象建模',lv:'初中 · 会翻译成模型',w:2.5},
+ {name:'高阶迁移',lv:'高中 · 换个问法也不慌',w:3}
+];
+
+/* ===== 前两道：基础信息（不计分） ===== */
+var INFO=[
+ {kind:'info',id:'month',tag:'基础信息 · 不计分',
+  q:'你是几月出生的？',hint:'会用在最后的「天赋节奏」解读里',
+  type:'months',opts:MONTHS.map(function(m){return m.k})},
+ {kind:'info',id:'zodiac',tag:'基础信息 · 不计分',
+  q:'你的属相是？',hint:'会用在最后的「性格加成」解读里',
+  type:'zodiac',opts:ZODIAC.map(function(z){return z.e+'|'+z.n})}
+];
+
+/* ===== 18 道能力题 ===== */
+var QS=[
+ /* 档 0：幼儿园 */
+ {tier:0,q:'找规律：🍎 🍎 🍌 🍎 🍎 🍌 🍎 🍎 ？<br>下一个应该是什么？',
+  opts:['🍎 苹果','🍌 香蕉','🍇 葡萄','🥝 猕猴桃'],a:1,
+  why:'每三个一组都是「两个苹果 + 一个香蕉」。第 8 个是苹果，那么第 9 个就轮到了香蕉。'},
+ {tier:0,q:'下面哪一个和其他三个不是一类？',
+  opts:['🐶 小狗','🐱 小猫','🐟 金鱼','🌳 大树'],a:3,
+  why:'前三个都是动物，大树是植物。分类题看的是「共同属性」，不是长得像不像。'},
+ {tier:0,q:'下面哪个图形，一个角都没有？',
+  opts:['圆形','三角形','正方形','长方形'],a:0,
+  why:'圆的边是连续的弧线，没有角。三角形有 3 个角，四边形都是 4 个。'},
+
+ /* 档 1：小学低年级 */
+ {tier:1,q:'看数字规律：2，4，6，8，？',
+  opts:['9','10','11','12'],a:1,
+  why:'每一步都加 2，所以 8 后面是 10。'},
+ {tier:1,q:'手 : 手套 = 头 : ？',
+  opts:['围巾','鞋子','帽子','眼镜'],a:2,
+  why:'手套是戴在手上的，帽子是戴在头上的——这是「工具配对象」的类比。'},
+ {tier:1,q:'排队时，小明在小红前面，小刚在小明前面。<br>队伍最后面的人是谁？',
+  opts:['小刚','小明','小红','无法判断'],a:2,
+  why:'把位置串起来：小刚 → 小明 → 小红，最后面的是小红。'},
+ {tier:1,q:'把一张纸对折两次，然后在折好的纸上掏一个洞（不贴着折边掏），<br>展开后纸上一共有几个洞？',
+  opts:['1 个','2 个','3 个','4 个'],a:3,
+  why:'对折两次就是 4 层纸叠在一起，一个洞同时穿过了 4 层，展开就是 4 个洞。贴着折边掏则会把洞连成一片，所以要避开折边。'},
+
+ /* 档 2：小学高年级 */
+ {tier:2,q:'1，4，9，16，？',
+  opts:['25','20','24','36'],a:0,
+  why:'分别是 1×1、2×2、3×3、4×4，下一项是 5×5 = 25。'},
+ {tier:2,q:'池塘里的荷叶每天面积翻一倍，第 30 天刚好铺满整个池塘。<br>第几天铺满一半？',
+  opts:['第 15 天','第 28 天','第 29 天','第 30 天'],a:2,
+  why:'铺满的前一天正好是一半，因为再翻一倍才铺满。所以是第 29 天。这类题别顺着「一半 = 15 天」的直觉走。'},
+ {tier:2,q:'2，3，5，8，12，？',
+  opts:['15','16','17','18'],a:2,
+  why:'相邻两项的差依次是 1、2、3、4，下一个差是 5，所以 12 + 5 = 17。'},
+ {tier:2,q:'有人说「我们班有人没交作业」。<br>如果这句话是假的，实际情况是？',
+  opts:['全班都没交','全班都交了','只有一个人没交','没办法判断'],a:1,
+  why:'「有人没交」的反面是「没有人没交」，也就是全班都交了。'},
+
+ /* 档 3：初中 */
+ {tier:3,q:'1，2，6，24，？',
+  opts:['120','48','96','240'],a:0,
+  why:'依次 ×2、×3、×4，下一步 ×5：24×5 = 120。'},
+ {tier:3,q:'三个人各说一句话。A 说「B 在说谎」，B 说「C 在说谎」，C 说「A 和 B 都在说谎」。<br>已知三人中只有一个人说真话，是谁？',
+  opts:['A','B','C','无法确定'],a:1,
+  why:'假设 B 说真话：C 确实在说谎，A 说「B 说谎」也是假的，C 说的「A、B 都说谎」同样为假——三句全部自洽。假设 A 或 C 说真话，都会推出矛盾。'},
+ {tier:3,q:'3 点 30 分，钟面上时针和分针的夹角是多少？',
+  opts:['75°','90°','60°','105°'],a:0,
+  why:'分针指在 6，是 180°；时针在 3 和 4 之间正中间，是 105°。两者相差 75°。时针不会一直停在数字上，这是这道题的关键。'},
+ {tier:3,q:'已知「如果下雨，地面就会湿」。现在地面是湿的，<br>能不能推出「刚才下过雨」？',
+  opts:['一定能','一定不能','不能确定，湿了也可能是别的原因','只有当人在室外时才成立'],a:2,
+  why:'原命题是「下雨 → 地湿」，反过来「地湿 → 下雨」并不成立：有人洒了水、拖了地，地面同样会湿。'},
+
+ /* 档 4：高中 */
+ {tier:4,q:'3，4，6，9，13，？',
+  opts:['16','17','19','18'],a:3,
+  why:'差依次是 1、2、3、4，下一个差是 5，13 + 5 = 18。'},
+ {tier:4,q:'袋子里有 3 个红球、2 个白球。一次摸两个球，<br>两个球同色的可能性有多大？',
+  opts:['1/2','2/5','3/5','1/5'],a:1,
+  why:'一共 10 种组合；同色有「红红」3 种 +「白白」1 种 = 4 种，4/10 = 2/5。'},
+ {tier:4,q:'某班 50 人，会游泳的 30 人，会骑车的 25 人，两样都会的 10 人。<br>两样都不会的有多少人？',
+  opts:['5 人','10 人','15 人','20 人'],a:0,
+  why:'至少会一样的 = 30 + 25 − 10 = 45 人，所以两样都不会的 = 50 − 45 = 5 人。重复计算的部分要减掉一次。'}
+];
+
+var BLANKS=INFO.concat(QS);
+
+var state={view:'intro',idx:0,answers:[],startTs:0,endTs:0,locked:false};
+
+var app=document.getElementById('app');
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+/* ===== 首页插画：清华二校门（青砖白柱三拱牌坊） ===== */
+var SCENE='<svg class="scene" viewBox="0 0 320 158" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+
+ '<circle cx="292" cy="26" r="12" fill="#FFE7A3" stroke="#241F33" stroke-width="2"/>'+
+ '<g fill="#E9F4FF" stroke="#241F33" stroke-width="2">'+
+   '<ellipse cx="24" cy="20" rx="12" ry="8"/><ellipse cx="38" cy="15" rx="9" ry="9"/><ellipse cx="12" cy="25" rx="8" ry="6"/>'+
+ '</g>'+
+ '<rect x="0" y="132" width="320" height="26" fill="#DDF1DE"/>'+
+ '<path d="M0 132 q80 -7 160 0 q80 7 160 0" fill="none" stroke="#C4E2C7" stroke-width="2"/>'+
+ '<g>'+
+   '<rect x="54" y="133" width="172" height="6" fill="#E4E1D5" stroke="#241F33" stroke-width="1.5"/>'+
+   '<rect x="48" y="126" width="184" height="8" rx="3" fill="#F1EEE2" stroke="#241F33" stroke-width="2"/>'+
+   '<rect x="56" y="62" width="44" height="64" fill="#ADB4C0" stroke="#241F33" stroke-width="2.5"/>'+
+   '<rect x="180" y="62" width="44" height="64" fill="#ADB4C0" stroke="#241F33" stroke-width="2.5"/>'+
+   '<rect x="52" y="56" width="52" height="9" fill="#F6F3E9" stroke="#241F33" stroke-width="2"/>'+
+   '<rect x="176" y="56" width="52" height="9" fill="#F6F3E9" stroke="#241F33" stroke-width="2"/>'+
+   '<path d="M56 80 H100 M56 96 H100 M56 112 H100" stroke="#95A2B1" stroke-width="1.5"/>'+
+   '<path d="M180 80 H224 M180 96 H224 M180 112 H224" stroke="#95A2B1" stroke-width="1.5"/>'+
+   '<path d="M68 126 V106 a10 10 0 0 1 20 0 V126 Z" fill="#DDE9F0" stroke="#241F33" stroke-width="2"/>'+
+   '<path d="M192 126 V106 a10 10 0 0 1 20 0 V126 Z" fill="#DDE9F0" stroke="#241F33" stroke-width="2"/>'+
+   '<rect x="100" y="62" width="80" height="64" fill="#F6F3E9" stroke="#241F33" stroke-width="2.5"/>'+
+   '<path d="M107 126 V72 M173 126 V72" stroke="#E1DDCD" stroke-width="2"/>'+
+   '<path d="M122 126 V92 a18 18 0 0 1 36 0 V126 Z" fill="#DDE9F0" stroke="#241F33" stroke-width="2.5"/>'+
+   '<path d="M122 126 Q130 113 140 122 Q150 113 158 126 Z" fill="#CBE9CE" stroke="#241F33" stroke-width="1.5"/>'+
+   '<rect x="110" y="55" width="60" height="15" fill="#2B2A33" stroke="#241F33" stroke-width="2"/>'+
+   '<text x="140" y="66" font-size="10" text-anchor="middle" fill="#F6F3E9" font-family="PingFang SC,sans-serif">清华园</text>'+
+   '<rect x="102" y="46" width="76" height="9" fill="#F6F3E9" stroke="#241F33" stroke-width="2"/>'+
+   '<rect x="112" y="36" width="56" height="10" fill="#F6F3E9" stroke="#241F33" stroke-width="2"/>'+
+   '<rect x="124" y="29" width="32" height="7" fill="#F6F3E9" stroke="#241F33" stroke-width="2"/>'+
+   '<path d="M140 29 V11" stroke="#241F33" stroke-width="2.5"/>'+
+   '<circle cx="140" cy="9" r="2.6" fill="#FFCB4D" stroke="#241F33" stroke-width="1.5"/>'+
+ '</g>'+
+ '<g>'+
+   '<rect x="246" y="124" width="46" height="8" rx="2" fill="#FFCB4D" stroke="#241F33" stroke-width="2"/>'+
+   '<rect x="250" y="116" width="38" height="8" rx="2" fill="#78D9BD" stroke="#241F33" stroke-width="2"/>'+
+   '<rect x="254" y="108" width="30" height="8" rx="2" fill="#D9484F" stroke="#241F33" stroke-width="2"/>'+
+   '<path d="M269 90 l21 8 -21 8 -21 -8 z" fill="#4A4463" stroke="#241F33" stroke-width="2"/>'+
+   '<rect x="261" y="97" width="16" height="7" fill="#4A4463" stroke="#241F33" stroke-width="2"/>'+
+   '<path d="M290 98 v8" stroke="#241F33" stroke-width="2"/>'+
+   '<circle cx="290" cy="108" r="2.5" fill="#FFCB4D" stroke="#241F33" stroke-width="1.5"/>'+
+ '</g>'+
+ '<g transform="rotate(-12 30 143)">'+
+   '<rect x="6" y="139" width="42" height="8" rx="2" fill="#7CC4F5" stroke="#241F33" stroke-width="2"/>'+
+   '<rect x="6" y="139" width="9" height="8" fill="#FFB4C6" stroke="#241F33" stroke-width="2"/>'+
+   '<path d="M48 139 l10 4 -10 4 z" fill="#FFE0A3" stroke="#241F33" stroke-width="2"/>'+
+ '</g>'+
+ '<g><path d="M20 138 v-8" stroke="#8FC98F" stroke-width="2"/><circle cx="20" cy="127" r="3.5" fill="#FFB4C6" stroke="#241F33" stroke-width="1.5"/>'+
+   '<path d="M302 140 v-9" stroke="#8FC98F" stroke-width="2"/><circle cx="302" cy="128" r="3.5" fill="#FFE27A" stroke="#241F33" stroke-width="1.5"/></g>'+
+'</svg>';
+
+/* ===== 页脚装饰插画 ===== */
+var DECOR='<div class="decor">'+
+  '<div class="drow">'+
+    '<svg viewBox="0 0 152 92" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g fill="none" stroke="#C9AF88" stroke-width="2.5">'+
+      '<path d="M8 86 V40 H144 V86"/><path d="M30 86 V62 a8 8 0 0 1 16 0 V86"/>'+
+      '<path d="M106 86 V62 a8 8 0 0 1 16 0 V86"/><path d="M62 86 V50 a14 14 0 0 1 28 0 V86"/>'+
+      '<path d="M4 40 H148"/><path d="M20 29 H132"/></g></svg>'+
+    '<svg viewBox="0 0 140 170" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g fill="none" stroke="#C9AF88" stroke-width="2.5">'+
+      '<path d="M24 158 H116"/><rect x="50" y="128" width="40" height="30"/>'+
+      '<path d="M40 128 H100 M44 112 H96 M52 100 H88 M58 86 H82 M62 74 H78"/>'+
+      '<path d="M70 74 V52"/><circle cx="70" cy="47" r="4"/></g></svg>'+
+  '</div>'+
+  '<p>清华大学 · 二校门　|　北京大学 · 博雅塔</p>'+
+'</div>';
+
+var DECOR_HOME='<div class="decor">'+
+  '<div class="drow">'+
+    '<svg viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g fill="none" stroke="#C9AF88" stroke-width="2.5">'+
+      '<path d="M8 90 H152"/><path d="M28 90 V52 H132 V90"/>'+
+      '<path d="M34 90 V68 a7 7 0 0 1 14 0 V90"/><path d="M112 90 V68 a7 7 0 0 1 14 0 V90"/>'+
+      '<path d="M66 90 V58 a14 14 0 0 1 28 0 V90"/><path d="M20 52 H140"/>'+
+      '<path d="M52 42 H108 M60 42 V33 H100 V42"/><path d="M80 33 V19"/>'+
+    '</g></svg>'+
+  '</div>'+
+  '<p>清华大学 · 二校门</p>'+
+'</div>';
+
+/* ===== 首页 ===== */
+function renderIntro(){
+  state.view='intro';
+  app.innerHTML=
+  '<div class="intro">'+
+    '<div class="tagline">学霸潜质测评 · 20 题</div>'+
+    SCENE+
+    '<p class="caption">清华二校门 · 还有一顶等你的学士帽</p>'+
+    '<h1>你是<em>学霸</em>还是<em class="bad">学渣</em>？</h1>'+
+    '<p class="lead">20 道题，难度从幼儿园一路加到高中。不考你背了多少，只看你能不能在没见过的题面前<b>想出办法</b>。</p>'+
+    '<div class="flow">'+
+      '<div class="row"><span class="dot">1</span><span class="txt"><b>难度是阶梯式的</b><br>起点很低，天花板很高，能一直探到你的上限</span></div>'+
+      '<div class="row"><span class="dot">2</span><span class="txt"><b>全是脑筋题</b><br>找规律、看图形、绕逻辑，没有需要背诵的知识点</span></div>'+
+      '<div class="row"><span class="dot">3</span><span class="txt"><b>测完有位置条</b><br>从学渣到学神你会落在哪一段，还有逐题解析</span></div>'+
+    '</div>'+
+    '<button class="btn primary" id="start">开始测评</button>'+
+    '<p class="fine">共 20 题 · 大约 3 分钟 · 不用注册，答案只留在你自己手机上</p>'+
+    DECOR_HOME+
+  '</div>';
+  document.getElementById('start').addEventListener('click',function(){
+    state.idx=0;state.answers=[];state.startTs=Date.now();state.locked=false;
+    renderQuiz();
+  });
+}
+
+/* ===== 答题 ===== */
+function renderQuiz(){
+  state.view='quiz';
+  var it=BLANKS[state.idx];
+  var done=state.idx;
+  var pct=Math.round(done/BLANKS.length*100);
+  var picked=state.answers[state.idx];
+
+  var html='<div class="qhead"><div class="top">'+
+    '<button class="back" id="back" '+(state.idx===0?'disabled':'')+' aria-label="上一题">‹</button>'+
+    '<span class="count">第 <b>'+(state.idx+1)+'</b> / '+BLANKS.length+' 题</span></div>'+
+    '<div class="pbar"><div class="fill" style="width:'+pct+'%"></div></div></div>';
+
+  html+='<div class="card">';
+  if(it.kind==='info'){html+='<span class="kind">'+it.tag+'</span>';}
+  html+='<p class="qtext">'+it.q+'</p>';
+  if(it.kind==='info'){html+='<p class="qhint">'+it.hint+'</p>';}
+
+  if(it.type==='months'){
+    html+='<div class="grid3">';
+    it.opts.forEach(function(o,i){
+      html+='<button class="cell'+(picked===i?' sel':'')+'" data-opt="'+i+'"><span>'+esc(o)+'</span></button>';
+    });
+    html+='</div>';
+  }else if(it.type==='zodiac'){
+    html+='<div class="grid4">';
+    it.opts.forEach(function(o,i){
+      var p=o.split('|');
+      html+='<button class="cell'+(picked===i?' sel':'')+'" data-opt="'+i+'"><span class="em">'+p[0]+'</span><span>'+p[1]+'</span></button>';
+    });
+    html+='</div>';
+  }else{
+    html+='<div class="opts">';
+    it.opts.forEach(function(o,i){
+      html+='<button class="opt'+(picked===i?' sel':'')+'" data-opt="'+i+'">'+
+        '<span class="badge">'+'ABCD'[i]+'</span><span>'+esc(o)+'</span></button>';
+    });
+    html+='</div>';
+  }
+  html+='</div>';
+  html+='<p class="footnote">'+(it.kind==='info'?'选好就自动进入下一题':'选完会自动跳到下一题，不确定也可以先猜一个')+'</p>';
+  app.innerHTML=html;
+
+  Array.prototype.forEach.call(app.querySelectorAll('[data-opt]'),function(el){
+    el.addEventListener('click',function(){
+      if(state.locked) return;
+      var i=Number(el.dataset.opt);
+      state.answers[state.idx]=i;
+      state.locked=true;
+      Array.prototype.forEach.call(app.querySelectorAll('[data-opt]'),function(e){e.classList.remove('sel');});
+      el.classList.add('sel');
+      setTimeout(function(){
+        state.locked=false;
+        if(state.idx+1<BLANKS.length){state.idx++;renderQuiz();window.scrollTo(0,0);}
+        else{state.endTs=Date.now();renderResult();window.scrollTo(0,0);}
+      },260);
+    });
+  });
+
+  var back=document.getElementById('back');
+  if(state.idx>0){
+    back.addEventListener('click',function(){
+      if(state.locked) return;
+      state.idx--;renderQuiz();window.scrollTo(0,0);
+    });
+  }
+}
+
+/* ===== 计分 ===== */
+function analyze(){
+  var st=TIERS.map(function(){return {c:0,n:0};});
+  var details=[];
+  QS.forEach(function(q,qi){
+    var pick=state.answers[INFO.length+qi];
+    var ok=(pick===q.a);
+    st[q.tier].n++;
+    if(ok) st[q.tier].c++;
+    details.push({q:q,pick:pick,ok:ok,no:qi+1});
+  });
+  var pts=0,mx=0;
+  st.forEach(function(s,i){pts+=s.c*TIERS[i].w;mx+=s.n*TIERS[i].w;});
+  var score=Math.round(pts/mx*100);
+
+  var streak=0,best=0;
+  details.forEach(function(d){ if(d.ok){streak++;best=Math.max(best,streak);} else {streak=0;} });
+
+  var sec=Math.max(1,Math.round((state.endTs-state.startTs)/1000));
+  var avg=Math.round(sec/QS.length);
+
+  var acc=st.map(function(s){return s.n?s.c/s.n:0;});
+
+  var ceiling=-1;
+  st.forEach(function(s,i){ if(s.n&&s.c/s.n>=0.6) ceiling=i; });
+
+  return {st:st,details:details,score:score,acc:acc,correct:details.filter(function(d){return d.ok}).length,
+          best:best,sec:sec,avg:avg,ceiling:ceiling,pts:pts,mx:mx};
+}
+
+function zoneOf(s){
+  if(s<20) return {i:0,label:'学渣 · 休眠期',tip:'目前的能力题正确率还在起步区，但这恰恰意味着上升空间最大——很多后来居上的人，只是还没找到自己的思考方式。'};
+  if(s<40) return {i:1,label:'学酥 · 一碰就掉渣',tip:'基础直觉是有的，但题目一多转两道弯就容易卡住。问题通常不在脑子，而在方法还没跟上。'};
+  if(s<60) return {i:2,label:'中等生 · 稳扎稳打',tip:'熟悉的路子上你很稳，遇到没见过的问法会明显掉速。把「套路」升级成「原理」，会是一次很陡的跳跃。'};
+  if(s<80) return {i:3,label:'学霸苗子 · 已经起势',tip:'你已经能在初中段稳定拿分，说明抽象思维开始起作用。再往上一层的差距，主要在「把题目翻译成模型」的速度。'};
+  return {i:4,label:'学神潜质 · 天花板很高',tip:'高中段的迁移题也能拿到分数，这种「看穿结构」的能力比刷题量更稀缺。接下来只要别让速度和准确度互相拖累。'};
+}
+
+function dimNote(a){
+  if(a>=0.9) return '这一档几乎全中，已经形成本能反应。';
+  if(a>=0.7) return '大部分能拿下，偶尔会在细节处滑一下。';
+  if(a>=0.5) return '一半能对，说明方法有了，但还不算稳。';
+  if(a>0) return '这一档还在摸索，是最值得投入时间的地方。';
+  return '这一档暂时没拿到分，不是不会，是还没找到入口。';
+}
+
+function tipsFor(r,z){
+  var out=[];
+  var perfect=r.acc.every(function(a){return a>=0.99;});
+  var zero=r.acc.every(function(a){return a<=0.01;});
+  if(perfect){
+    out.push({t:'五档全通，缺的是更难的题',c:'五个难度档全部拿到满分，说明这套题已经压不住你。下一步别刷同类题，去找真正超纲的内容，或者把每道题的解法讲给别人听。'});
+    out.push({t:'别让「全对」变成惯性',c:'全对容易让人只做有把握的题。每周留两道「看了没思路」的题，哪怕最后没做出来，思路也会长出来。'});
+    out.push({t:'把速度当成第二条赛道',c:'这次答得又快又准，接下来可以试着限时做同一批题，练的是「在压力下还保持清晰」。'});
+    out.strategy=[
+      '先别急着刷题，把「读懂题在问什么」练成反射动作，比多做 100 道更有用。',
+      '把错题按「为什么会错」分类，而不是按科目分类——你缺的往往是同一类思维动作。',
+      '给自己一点超纲输入：看一小部分比当前难度高一档的题，只为看懂别人的思路。',
+      '保护好你的专注时段，别让简单的重复任务把你的节奏打乱，那是你最贵的资源。'
+    ][3];
+    return out;
+  }
+  if(zero){
+    out.push({t:'先把最简单的三道题吃透',c:'这一轮五个难度档都没拿到分，最该做的不是刷题，而是回到幼儿园那三道，把「题目到底在问什么」读出来。'});
+    out.push({t:'每选一个答案，都说一句「因为」',c:'把猜变成推理：哪怕最后还是猜错，能说出理由的那一次，才算真的在练脑子。'});
+    out.strategy='先别急着刷题，把「读懂题在问什么」练成反射动作，比多做 100 道更有用。';
+    if(r.avg<10){out.push({t:'慢一点，你不需要抢时间',c:'平均每题只用了 '+r.avg+' 秒，属于「看完就选」。把读题时间拉长到 20 秒以上，正确率通常立刻上一个台阶。'});}
+    else{out.push({t:'卡住时先写下来',c:'想不出来别硬想，把题目里的条件一条条写出来，很多时候写着写着就知道缺哪一步了。'});}
+    return out;
+  }
+  var lowIdx=0,lowAcc=2;
+  r.st.forEach(function(s,i){ if(s.n&&r.acc[i]<lowAcc){lowAcc=r.acc[i];lowIdx=i;} });
+  var TIPMAP=[
+   '多玩找不同、图形拼接、数一数这类小游戏，先把「看准」这件事练成条件反射。',
+   '做题前先说一句「已知什么、要求什么」，把思考过程讲出声，推理就不再跳步。',
+   '遇到数字或图形序列，先算相邻项的差，再看差的差——两步就能看出大部分规律。',
+   '把文字题翻译成一张草图或一个式子，别在脑子里硬想，写出来的东西才检验得了。',
+   '刻意练「换个问法」：同一道题把条件改一改、把问法改一改，各做一遍。'
+  ];
+  out.push({t:'先补最短的那块板',c:'你目前在「'+TIERS[lowIdx].name+'」（'+TIERS[lowIdx].lv.split(' · ')[0]+'）这一档最弱，正确率 '+Math.round(r.acc[lowIdx]*100)+'%。'+TIPMAP[lowIdx]});
+
+  var hiIdx=0,hiAcc=-1;
+  r.st.forEach(function(s,i){ if(s.n&&r.acc[i]>hiAcc){hiAcc=r.acc[i];hiIdx=i;} });
+  if(hiAcc>=0.5){
+    out.push({t:'把你的强项用起来',c:'「'+TIERS[hiIdx].name+'」是你的发动机（'+Math.round(hiAcc*100)+'%）。遇到难题时，先用这一档的思路找骨架，再往里填细节。'});
+  }else{
+    out.push({t:'先把最稳的一档擦亮',c:'目前还没有一档过半，但「'+TIERS[hiIdx].name+'」相对最稳（'+Math.round(hiAcc*100)+'%）。先把这一档彻底做熟，再往上推，信心是这么长出来的。'});
+  }
+
+  if(r.avg<=10){out.push({t:'快是优势，也容易漏条件',c:'你平均每题只用 '+r.avg+' 秒，判断很果断。建议最后留 10 秒专门复读一遍题目条件，别让「看错」吃掉本该拿的分。'});}
+  else if(r.avg<=24){out.push({t:'节奏健康，再加一道自检',c:'平均每题 '+r.avg+' 秒，属于想清楚再动手的类型。下一步把「想清楚再写」升级成「边写边回头看一眼」。'});}
+  else {out.push({t:'想得久，就练敢下判断',c:'平均每题花了 '+r.avg+' 秒，说明你习惯反复自我校验。给自己设一个时间上限，练习在不确定时也先把答案落下来。'});}
+
+  var stg=[
+   '先别急着刷题，把「读懂题在问什么」练成反射动作，比多做 100 道更有用。',
+   '把错题按「为什么会错」分类，而不是按科目分类——你缺的往往是同一类思维动作。',
+   '给自己一点超纲输入：看一小部分比当前难度高一档的题，只为看懂别人的思路。',
+   '保护好你的专注时段，别让简单的重复任务把你的节奏打乱，那是你最贵的资源。'
+  ][Math.min(3,Math.floor(z.i*0.7))];
+  out.strategy=stg;
+  return out;
+}
+
+/* ===== 结果页 ===== */
+function renderResult(){
+  state.view='result';
+  var r=analyze();
+  var z=zoneOf(r.score);
+  var m=MONTHS[state.answers[0]||0];
+  var zd=ZODIAC[state.answers[1]||0];
+  var tips=tipsFor(r,z);
+  var ceilLine=r.ceiling<0
+    ? '这一轮的思维上限还没探出来（每一档的正确率都没过 60%）。'
+    : '思维上限大约落在「'+TIERS[r.ceiling].lv.split(' · ')[0]+'」这一档（'+TIERS[r.ceiling].name+'）。';
+
+  var html='<div class="res">';
+
+  /* 头部 */
+  html+='<div class="hero">'+
+    '<div class="halftone"></div>'+
+    '<svg class="heroart" viewBox="0 0 132 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+
+      '<g fill="none" stroke="#FFFFFF" stroke-width="2">'+
+        '<rect x="46" y="104" width="40" height="28"/>'+
+        '<path d="M36 104 H96 M40 88 H92 M50 74 H82 M60 62 H72"/>'+
+        '<path d="M66 62 V42"/>'+
+        '<circle cx="66" cy="36" r="4"/>'+
+      '</g>'+
+    '</svg>'+
+    '<div class="lb">你的学霸潜质指数</div>'+
+    '<div class="num"><b>'+r.score+'</b><span>/ 100</span></div>'+
+    '<div class="zone">'+z.label+'</div>'+
+    '<p>'+z.tip+'</p>'+
+  '</div>';
+
+  /* 位置条 */
+  html+='<div class="panel"><h2 class="ptitle"><i></i><span>你在「学渣 → 学神」的哪一段</span></h2>'+
+    '<p class="psub">同一条尺子上，越往右说明你在越高难度档的题上也能拿到分。金色那一格是「学神区」，90 分上下就是传说中的「清北线」。</p>'+
+    '<div class="posbar"><div class="track">'+
+      '<div class="dvd" style="left:20%"></div><div class="dvd" style="left:40%"></div>'+
+      '<div class="dvd" style="left:60%"></div><div class="dvd" style="left:80%"></div>'+
+      '<div class="marker" id="marker" style="left:0%"><span>'+r.score+'</span><i></i></div>'+
+    '</div>'+
+    '<div class="ticks">'+['学渣','学酥','中等','学霸','学神'].map(function(n,i){
+      return '<span class="'+(i===z.i?'on':'')+'">'+n+'</span>';
+    }).join('')+'</div>'+
+  '</div></div>';
+
+  /* 五维 */
+  html+='<div class="panel"><h2 class="ptitle"><i></i><span>五个难度档，你分别站到哪</span></h2>'+
+    '<p class="psub">每一档的题都能做对，才说明能力真的上了一个台阶。</p><div class="dims">';
+  TIERS.forEach(function(t,i){
+    var a=Math.round(r.acc[i]*100);
+    html+='<div class="dim">'+
+      '<div class="dimhead"><span>'+t.name+'</span><span class="pct">'+a+'%</span></div>'+
+      '<div class="dimtrack"><div class="dimfill" style="width:'+a+'%"></div></div>'+
+      '<p class="dimnote">'+TIERS[i].lv+' · 答对 '+r.st[i].c+'/'+r.st[i].n+'。'+dimNote(r.acc[i])+'</p>'+
+    '</div>';
+  });
+  html+='</div></div>';
+
+  /* 关键数据 */
+  html+='<div class="panel"><h2 class="ptitle"><i></i><span>三个关键数据</span></h2>'+
+    '<div class="stats">'+
+      '<div class="stat"><b>'+r.correct+'/18</b><span>能力题答对</span></div>'+
+      '<div class="stat"><b>'+r.best+'</b><span>最长连对</span></div>'+
+      '<div class="stat"><b>'+r.avg+'s</b><span>平均每题</span></div>'+
+    '</div>'+
+    '<p class="psub">'+ceilLine+'总用时 '+
+      (r.sec<60 ? (r.sec+' 秒') : (Math.floor(r.sec/60)+' 分 '+(r.sec%60)+' 秒'))+'。'+
+    '</p></div>';
+
+  /* 逐题回看 */
+  html+='<div class="panel"><h2 class="ptitle"><i></i><span>逐题回看</span></h2>'+
+    '<p class="psub">点开任意一题，看看你的选择、正确答案和为什么。</p><div class="revlist">';
+  r.details.forEach(function(d,i){
+    var your=(d.pick===undefined||d.pick===null)?'未作答':d.q.opts[d.pick];
+    html+='<div class="rev" data-rev="'+i+'">'+
+      '<div class="revhead"><span class="num">'+('0'+d.no).slice(-2)+'</span>'+
+        '<span class="qt">'+d.q.q.replace(/<br>/g,' ')+'</span>'+
+        '<span class="mk '+(d.ok?'ok':'bad')+'">'+(d.ok?'✓':'✗')+'</span></div>'+
+      '<div class="revbody">'+
+        '<p class="line"><b>难度档：</b>'+TIERS[d.q.tier].lv+'</p>'+
+        '<p class="line"><b>你的选择：</b>'+your+'</p>'+
+        '<p class="line"><b>正确答案：</b>'+d.q.opts[d.q.a]+'</p>'+
+        '<p class="why"><em>解析　</em>'+d.q.why+'</p>'+
+      '</div></div>';
+  });
+  html+='</div></div>';
+
+  /* 人设 */
+  html+='<div class="panel persona"><h2 class="ptitle"><i></i><span>'+m.k+'出生的属'+zd.n+'人</span></h2>'+
+    '<div class="chips"><span class="chip">'+m.k+' · '+m.t+'型</span><span class="chip">'+zd.e+' 属'+zd.n+' · '+zd.t+'</span></div>'+
+    '<p><b>出生月份给你的节奏：</b>'+m.d+'。</p>'+
+    '<p><b>属相给你的性子：</b>'+zd.d+'。</p>'+
+    '<p>两样叠在一起，你最该用的打法是：<b>'+tips.strategy+'</b></p></div>';
+
+  /* 建议 */
+  html+='<div class="panel"><h2 class="ptitle"><i></i><span>三条带走的建议</span></h2><div class="tips">';
+  tips.forEach(function(t,i){
+    html+='<div class="tip"><span class="n">'+(i+1)+'</span><span class="c"><b>'+t.t+'</b><p>'+t.c+'</p></span></div>';
+  });
+  html+='</div></div>';
+
+  /* 操作 */
+  html+='<div class="actions"><button class="btn primary" id="again">重新测一次</button>'+
+    '<button class="btn ghost mt" id="home">回到说明页</button></div>';
+  html+=DECOR;
+  html+='<p class="fine">本测评只统计这一次的 20 道作答，不构成对真实能力的评价，也没有量表依据；出生月份和属相只是趣味解读，别当真。</p>';
+
+  html+='</div>';
+  app.innerHTML=html;
+
+  /* 位置条动画 */
+  var mk=document.getElementById('marker');
+  var pos=Math.max(6,Math.min(94,r.score));
+  requestAnimationFrame(function(){
+    setTimeout(function(){mk.style.left=pos+'%';},60);
+  });
+
+  /* 折叠交互 */
+  Array.prototype.forEach.call(app.querySelectorAll('.revhead'),function(h){
+    h.addEventListener('click',function(){
+      h.parentNode.classList.toggle('open');
+    });
+  });
+
+  document.getElementById('again').addEventListener('click',function(){
+    state.idx=0;state.answers=[];state.startTs=Date.now();state.locked=false;renderQuiz();window.scrollTo(0,0);
+  });
+  document.getElementById('home').addEventListener('click',function(){renderIntro();window.scrollTo(0,0);});
+}
+
+renderIntro();
+</script>
+</body>
+</html>
