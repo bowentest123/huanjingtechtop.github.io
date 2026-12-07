@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F6FBF8">
+<title>开窍年龄测试 · 20 题</title>
+<style>
+:root{
+  --ink:#22303A;
+  --paper:#F6FBF8;
+  --mint:#45C4A0;
+  --mint-d:#16866C;
+  --teal:#2FB79A;
+  --orange:#FF9F45;
+  --yellow:#FFD05C;
+  --pink:#FFB4C6;
+  --blue:#7CC4F5;
+  --paper-shadow:#DCEAE2;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  color:var(--ink);font-size:16px;min-height:100vh;
+  background-color:var(--paper);
+  background-image:radial-gradient(rgba(34,48,58,.10) 1.3px,transparent 1.3px);
+  background-size:17px 17px;
+  -webkit-font-smoothing:antialiased;
+}
+#app{position:relative;z-index:1;max-width:540px;margin:0 auto;padding:0 18px calc(30px + env(safe-area-inset-bottom))}
+
+/* 背景涂鸦 */
+.doodle{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.doodle svg{position:absolute}
+.d-bulb{top:-52px;left:-62px;width:150px;opacity:.13}
+.d-clock{bottom:-16px;right:-44px;width:140px;opacity:.16}
+.d-spark{top:48%;left:-20px;width:62px;opacity:.3}
+
+.btn{display:block;width:100%;border:2.5px solid var(--ink);border-radius:16px;padding:15px;
+  font-size:17px;font-weight:800;font-family:inherit;cursor:pointer;transition:transform .08s,box-shadow .08s}
+.btn.primary{color:#fff;background:var(--teal);box-shadow:5px 5px 0 var(--ink)}
+.btn.ghost{color:var(--ink);background:#fff;box-shadow:4px 4px 0 #DDEBE4;font-weight:700}
+.btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--ink)}
+.btn.mt{margin-top:12px}
+.fine{font-size:12.5px;color:#7E8F88;line-height:1.7;margin:14px 2px 0}
+
+/* 首页 */
+.intro{padding-top:20px}
+.tagline{display:inline-block;font-size:12.5px;font-weight:800;color:#fff;background:var(--mint-d);
+  border:2px solid var(--ink);border-radius:999px;padding:5px 13px;margin-bottom:10px;
+  box-shadow:2.5px 2.5px 0 var(--ink);transform:rotate(-2deg)}
+.scene{display:block;width:100%;height:auto;margin:4px 0 2px}
+.caption{font-size:11.5px;color:#8FA29A;text-align:center;margin:0 0 16px;letter-spacing:.02em}
+.hook{font-size:21px;font-weight:700;color:#6A7C84;margin:12px 0 16px}
+.hook b{color:var(--ink);padding:0 4px;background:linear-gradient(transparent 62%,var(--yellow) 62%,var(--yellow) 94%,transparent 94%)}
+.kicker{font-size:13.5px;font-weight:800;color:var(--mint-d);letter-spacing:.12em;margin:0 0 8px}
+.intro h1{font-size:46px;line-height:1.36;margin:0 0 12px;letter-spacing:-.5px;font-weight:800}
+.intro h1 em{font-style:normal;color:var(--mint-d);padding:0 3px;
+  background:linear-gradient(transparent 60%,var(--yellow) 60%,var(--yellow) 94%,transparent 94%)}
+.intro .lead{font-size:14.5px;line-height:1.8;color:#54646B;margin:0 0 22px}
+.flow{display:flex;flex-direction:column;gap:10px;margin-bottom:26px}
+.flow .row{display:flex;gap:11px;align-items:flex-start;background:#fff;border:2px solid var(--ink);
+  border-radius:15px;padding:12px 14px;box-shadow:3px 4px 0 var(--paper-shadow)}
+.flow .dot{flex:0 0 25px;height:25px;border-radius:8px;background:var(--yellow);border:2px solid var(--ink);
+  color:var(--ink);font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;transform:rotate(-4deg)}
+.flow .txt{font-size:13.5px;line-height:1.65;color:#43555D}
+.flow .txt b{color:var(--ink);display:block;margin-bottom:1px}
+
+/* 答题 */
+.qhead{position:sticky;top:0;z-index:10;padding:10px 0 9px;background:var(--paper);border-bottom:2px dashed #D5E6DD}
+.qhead .top{display:flex;align-items:center;gap:11px;margin-bottom:8px}
+.back{width:32px;height:32px;flex:0 0 32px;border-radius:50%;border:2px solid var(--ink);background:#fff;
+  color:var(--ink);font-size:16px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-family:inherit;padding:0;box-shadow:2px 2px 0 var(--paper-shadow)}
+.back[disabled]{opacity:.4;pointer-events:none}
+.count{flex:1;font-size:13px;color:#7E8F88}
+.count b{color:var(--mint-d);font-size:16px;font-weight:800}
+.pbar{height:13px;border:2px solid var(--ink);border-radius:10px;background:#fff;overflow:hidden;padding:2px}
+.pbar .fill{height:100%;border-radius:6px;background:var(--teal);transition:width .35s ease}
+
+.card{position:relative;background:#fff;border:2.5px solid var(--ink);border-radius:20px;
+  padding:20px 16px 16px;box-shadow:4px 5px 0 var(--paper-shadow);margin-top:12px}
+.kind{display:inline-block;font-size:11.5px;color:var(--ink);background:var(--yellow);border:2px solid var(--ink);
+  padding:3px 8px;border-radius:8px;margin-bottom:11px;font-weight:800;transform:rotate(-1.5deg);
+  box-shadow:2px 2px 0 var(--paper-shadow)}
+.qtext{font-size:19px;line-height:1.6;font-weight:800;margin:0 0 4px;letter-spacing:-.2px}
+.qhint{font-size:13px;color:#7E8F88;line-height:1.6;margin:8px 0 0}
+.opts{display:flex;flex-direction:column;gap:9px;margin-top:16px}
+.opt{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:13px;border-radius:14px;
+  border:2px solid var(--ink);background:#fff;font-size:16px;line-height:1.5;color:var(--ink);font-family:inherit;
+  cursor:pointer;box-shadow:2px 2px 0 #E3EFE8;transition:background .14s,box-shadow .14s,transform .14s}
+.opt .badge{flex:0 0 27px;height:27px;border-radius:50%;background:#EDF6F1;border:2px solid var(--ink);
+  color:#5E7169;font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.opt span{flex:1}
+.opt.sel{background:var(--yellow);box-shadow:3px 3px 0 var(--ink);transform:translate(-1px,-1px)}
+.opt.sel .badge{background:var(--teal);color:#fff}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:16px}
+.cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:13px 4px;
+  border-radius:12px;border:2px solid var(--ink);background:#fff;font-family:inherit;color:var(--ink);
+  cursor:pointer;box-shadow:2px 2px 0 #E3EFE8;transition:background .14s,box-shadow .14s}
+.cell span{font-size:14.5px;line-height:1.2}
+.cell .em{font-size:19px;line-height:1.1}
+.cell.sel{background:var(--yellow);box-shadow:3px 3px 0 var(--ink)}
+.footnote{font-size:12px;color:#8FA29A;text-align:center;margin-top:15px;line-height:1.7}
+
+/* 结果 */
+.res{display:flex;flex-direction:column;gap:15px;padding-top:18px}
+.hero{position:relative;overflow:hidden;background:var(--teal);border:2.5px solid var(--ink);
+  border-radius:22px;padding:22px 18px 20px;color:#fff;box-shadow:5px 6px 0 var(--ink)}
+.halftone{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.2) 2px,transparent 2px);background-size:13px 13px}
+.hero .lb,.hero .num,.hero .zone,.hero p{position:relative;z-index:1}
+.hero .lb{font-size:12.5px;opacity:.92;letter-spacing:.06em;font-weight:700}
+.hero .num{display:flex;align-items:baseline;gap:7px;margin:4px 0 2px}
+.hero .num b{font-size:66px;line-height:1;font-weight:800;letter-spacing:-2px;text-shadow:3px 3px 0 rgba(34,48,58,.3)}
+.hero .num span{font-size:16px;opacity:.9}
+.hero .zone{display:inline-block;margin-top:8px;font-size:14px;font-weight:800;color:var(--ink);
+  background:var(--yellow);border:2.5px solid var(--ink);padding:6px 12px;border-radius:10px;
+  box-shadow:3px 3px 0 rgba(34,48,58,.5);transform:rotate(-1.5deg)}
+.hero p{margin:13px 0 0;font-size:13.5px;line-height:1.75;opacity:.96}
+
+.panel{background:#fff;border:2.5px solid var(--ink);border-radius:20px;padding:18px 16px;box-shadow:4px 5px 0 var(--paper-shadow)}
+.ptitle{display:flex;align-items:center;gap:8px;margin:0 0 2px;font-size:16px;font-weight:800}
+.ptitle i{display:block;width:5px;height:17px;border-radius:3px;background:var(--orange);border:1.5px solid var(--ink)}
+.psub{font-size:12.5px;color:#7E8F88;margin:8px 0 0;line-height:1.7}
+
+/* 时间线 */
+.line{padding-top:32px;margin-top:8px}
+.track{position:relative;height:18px;border:2.5px solid var(--ink);border-radius:12px;
+  background:linear-gradient(90deg,#FFD08A 0%,#FFD08A 25%,#9BE0CD 25%,#9BE0CD 56.25%,#B49AF5 56.25%,#B49AF5 81.25%,#8FB6E8 81.25%,#8FB6E8 100%)}
+.dvd{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);opacity:.85}
+.mk{position:absolute;top:-30px;left:0;transform:translateX(-50%);transition:left 1.2s cubic-bezier(.22,1,.36,1)}
+.mk span{display:block;background:#fff;border:2px solid var(--ink);color:var(--mint-d);font-size:12.5px;
+  font-weight:800;padding:2px 8px;border-radius:9px;box-shadow:2.5px 2.5px 0 var(--ink);white-space:nowrap}
+.mk i{display:block;width:3px;height:12px;background:var(--ink);margin:0 auto}
+.labels{display:flex;margin-top:9px}
+.labels span{font-size:11.5px;color:#8FA29A;text-align:center;letter-spacing:.02em}
+.labels span.on{color:var(--mint-d);font-weight:800}
+.l1{flex:4}.l2{flex:5}.l3{flex:4}.l4{flex:3}
+
+/* 类型卡 */
+.typetag{display:inline-block;font-size:12px;font-weight:800;color:#fff;background:var(--mint-d);
+  border:2px solid var(--ink);padding:4px 10px;border-radius:8px;box-shadow:2px 2px 0 var(--paper-shadow);margin-bottom:10px}
+.leadline{font-size:20px;font-weight:800;line-height:1.5;margin:0 0 8px}
+.story{font-size:13.5px;line-height:1.85;color:#4A5C63;margin:10px 0 0}
+.story b{color:var(--ink)}
+.odd{display:flex;gap:10px;margin-top:12px}
+.odd .box{flex:1;background:#F1F9F5;border:2px dashed #CFE6DB;border-radius:12px;padding:10px}
+.odd .box span{display:block;font-size:11.5px;color:#7E8F88;margin-bottom:3px}
+.odd .box b{display:block;font-size:13px;line-height:1.6;color:var(--ink);font-weight:700}
+
+/* 五维 */
+.dims{display:flex;flex-direction:column;gap:13px;margin-top:15px}
+.dimhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.dimhead span:first-child{font-size:14px;font-weight:800}
+.dimhead .pct{font-size:13px;font-weight:800;color:var(--mint-d)}
+.dimtrack{height:11px;border:2px solid var(--ink);border-radius:9px;background:#F3FAF6;overflow:hidden;margin-top:6px;padding:1px}
+.dimfill{height:100%;border-radius:6px;background:repeating-linear-gradient(45deg,var(--teal) 0 5px,#71D6BE 5px 10px);transition:width .9s ease}
+.dimnote{font-size:12.5px;color:#7E8F88;line-height:1.65;margin:6px 0 0}
+
+/* 标签墙 */
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.tg{font-size:13px;font-weight:700;color:var(--ink);background:#fff;border:2px solid var(--ink);
+  padding:6px 10px;border-radius:9px;box-shadow:2px 2px 0 var(--paper-shadow)}
+.tg:nth-child(3n+1){background:#FFF2CF;transform:rotate(-1.5deg)}
+.tg:nth-child(3n+2){background:#DFF4EC;transform:rotate(1deg)}
+.tg:nth-child(3n){background:#FDE9EF;transform:rotate(-.5deg)}
+
+/* 建议 */
+.tips{display:flex;flex-direction:column;gap:11px;margin-top:13px}
+.tip{display:flex;gap:10px}
+.tip .n{flex:0 0 23px;height:23px;border-radius:7px;background:var(--yellow);border:2px solid var(--ink);
+  font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;transform:rotate(-4deg)}
+.tip .c{flex:1}
+.tip .c b{display:block;font-size:13.5px;margin-bottom:3px;font-weight:800}
+.tip .c p{font-size:13px;line-height:1.7;color:#54646B;margin:0}
+
+/* 档案 */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:11px 0 4px}
+.chip{font-size:13px;font-weight:800;color:var(--ink);background:#fff;border:2px solid var(--ink);
+  padding:6px 10px;border-radius:9px;box-shadow:2px 2px 0 var(--paper-shadow)}
+.chip:nth-child(1){background:#DFF4EC;transform:rotate(-1.5deg)}
+.chip:nth-child(2){background:#FFF2CF;transform:rotate(1.5deg)}
+.chip:nth-child(3){background:#E9F1FD;transform:rotate(-.8deg)}
+.profile p{font-size:13.5px;line-height:1.8;color:#4A5C63;margin:9px 0 0}
+.profile p b{color:var(--ink)}
+.actions{margin-top:6px}
+.decor{display:flex;flex-direction:column;align-items:center;gap:6px;margin:24px 0 2px}
+.decor svg{width:96px;opacity:.55}
+.decor p{font-size:11.5px;color:#A6B6AE;margin:0;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<div class="doodle" aria-hidden="true">
+  <svg class="d-bulb" viewBox="0 0 140 170" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#9DBFB2" stroke-width="2.5">
+      <circle cx="70" cy="66" r="38"/>
+      <path d="M56 100 q14 12 28 0"/>
+      <path d="M58 112 h24 M60 122 h20"/>
+      <path d="M70 6 v10 M18 30 l8 7 M122 30 l-8 7 M8 70 h10 M132 70 h-10"/>
+    </g>
+  </svg>
+  <svg class="d-clock" viewBox="0 0 160 170" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#9DBFB2" stroke-width="2.5">
+      <circle cx="80" cy="80" r="52"/>
+      <path d="M80 44 V80 H108"/>
+      <path d="M60 132 h40 l8 22 h-56 z"/>
+    </g>
+  </svg>
+  <svg class="d-spark" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="32,4 37,27 60,32 37,37 32,60 27,37 4,32 27,27" fill="#FFE0A8" stroke="#EBCB95" stroke-width="2"/>
+  </svg>
+</div>
+<div id="app"></div>
+
+<script>
+/* ===== 月份 / 性别 ===== */
+var MONTHS=[
+ {k:'1月',d:'深冬出生的娃，开窍容易发生在一次很安静的独处里'},
+ {k:'2月',d:'早春出生的娃，常常是被别人一句话点醒的'},
+ {k:'3月',d:'春天出生的娃，开窍多来自一次「非试不可」的好奇'},
+ {k:'4月',d:'娃的开窍常常和一件亲手做完的小事有关'},
+ {k:'5月',d:'初夏出生的娃，开窍多在和人来往时被推了一把'},
+ {k:'6月',d:'夏天出生的娃，开窍常发生在一次熬夜之后'},
+ {k:'7月',d:'盛暑出生的娃，开窍多半是一次「不甘心」给的'},
+ {k:'8月',d:'娃的开窍常常是某天突然不想再装作不懂'},
+ {k:'9月',d:'开学季出生的娃，开窍常和一次「重新开始」绑在一起'},
+ {k:'10月',d:'秋天出生的娃，开窍常出现在一次复盘里'},
+ {k:'11月',d:'深秋出生的娃，开窍多半是被一段关系推着发生的'},
+ {k:'12月',d:'年末出生的娃，开窍常发生在「把一件事收尾」的那一刻'}
+];
+var AGES=[
+ {k:'5 岁',age:5},{k:'6 岁',age:6},{k:'7 岁',age:7},{k:'8 岁',age:8},
+ {k:'9 岁',age:9},{k:'10 岁',age:10},{k:'11 岁',age:11},{k:'12 岁',age:12},
+ {k:'13 岁',age:13},{k:'14 岁',age:14},{k:'15 岁',age:15},{k:'16 岁',age:16},
+ {k:'17 岁',age:17}
+];
+var GENDERS=['男孩','女孩','先不说'];
+
+/* ===== 五个倾向 ===== */
+var TRAITS=[
+ {key:'o',name:'观察',short:'先看见细节'},
+ {key:'c',name:'好奇',short:'先问为什么'},
+ {key:'h',name:'动手',short:'先做出来'},
+ {key:'f',name:'感受',short:'先懂人'},
+ {key:'t',name:'思考',short:'先想明白'}
+];
+
+/* ===== 开窍类型 ===== */
+var TYPES={
+ o:{name:'看见型开窍',lead:'娃是靠「看见」开窍的',
+   story:'娃的开窍大概发生在很平常的一件小事里：忽然注意到一个一直被忽略的细节——树叶背面的纹路、同学说话前那半秒的停顿。从那天起，他看什么都比之前清楚一点。',
+   gift:'别人看个大概，娃能看出「哪里不对」。',
+   stuck:'看得太细，容易在小事上反复确认，把自己累到。',
+   tip:'把观察说出来：每天让娃挑一件看到的小事讲给一个人听，慢慢它会从「感觉」变成「判断」。'},
+ c:{name:'提问型开窍',lead:'娃是靠「问」开窍的',
+   story:'娃的开窍常常是一次「为什么」：他盯着一个早就习惯的东西，突然想知道它凭什么这样，然后第一次主动去找答案——那一刻他发现，世界是可以被追问的。',
+   gift:'自带「再往下挖一层」的劲，别人满足于知道，娃想知道为什么。',
+   stuck:'问题开太多，容易留一堆挖了一半的坑。',
+   tip:'定个规矩：一次只挖一个坑，挖到底再开下一个，他的深度会开始显形。'},
+ h:{name:'动手型开窍',lead:'娃是靠「做」开窍的',
+   story:'娃的开窍多半发生在手上：拆过一次、装回去一次、做坏一次再重做一次。某个瞬间他忽然明白它是怎么转起来的——那种「我懂了」是摸出来的，不是听来的。',
+   gift:'想不明白的东西，动手一遍就通了。',
+   stuck:'急着上手，容易跳过前提，返工比第一次还久。',
+   tip:'动手前先花三分钟想一遍顺序，返工次数会明显减半。'},
+ f:{name:'感受型开窍',lead:'娃是靠「懂人」开窍的',
+   story:'娃的开窍常常和一个人有关：某天他忽然听懂了别人那句话背后的意思，或者发现自己的一句玩笑让同学难受了很久。从那天起，他开始能站在别人那边看事情。',
+   gift:'能读到别人没说出口的那部分。',
+   stuck:'太会替别人想，容易把自己的需求排在最后。',
+   tip:'每次替别人考虑完，教他补一句「那我自己想要什么」，久了会更稳。'},
+ t:{name:'想通型开窍',lead:'娃是靠「想明白」开窍的',
+   story:'娃的开窍发生在脑子里：一件事翻来覆去想了很多天，某天走在路上忽然串起来了——原来它们是一回事。那一刻的安静和痛快，只有他自己知道。',
+   gift:'能把散落的东西串成一条线。',
+   stuck:'想得比做得多，容易停在「还没想清楚」里很久。',
+   tip:'给想法设个截止时间：到点就先按当前版本做一版，做完再改。'}
+};
+
+/* ===== 基础信息（不计分） ===== */
+var INFO=[
+ {info:true,tag:'基础信息 · 不计分',q:'娃现在几岁？',hint:'只用来判断他的开窍点到了没有',
+  type:'ages',opts:AGES.map(function(a){return a.k;})},
+ {info:true,tag:'基础信息 · 不计分',q:'娃是几月出生的？',hint:'会用在最后「开窍季」的趣味解读里',
+  type:'months',opts:MONTHS.map(function(m){return m.k;})},
+ {info:true,tag:'基础信息 · 不计分',q:'娃是男孩还是女孩？',hint:'只做记录，开窍这件事不分男女',
+  type:'gender',opts:GENDERS}
+];
+
+/* ===== 17 道生活题 ===== */
+var QS=[
+ {q:'周末，娃最想干的事是哪一件？',opts:[
+  {t:'出门瞎逛，走没走过的路',w:{c:2,o:1,f:1},tag:'城市漫游'},
+  {t:'在家拼点什么、做点手工',w:{h:2,o:1,t:1},tag:'手作党'},
+  {t:'约人见一面，聊到天黑',w:{f:2,c:1},tag:'人群充电'},
+  {t:'躺着刷手机，谁也别来打扰',w:{o:1,c:1},tag:'低电量模式'}]},
+ {q:'娃的手机相册里，最多的是哪种照片？',opts:[
+  {t:'天空、云、路边的花',w:{o:2,c:1},tag:'细节收藏家'},
+  {t:'自己做的饭、做出来的东西',w:{h:2,o:1},tag:'成品控'},
+  {t:'和朋友家人的合照',w:{f:2},tag:'关系派'},
+  {t:'截图和表情包',w:{c:1,t:1,f:1},tag:'梗图仓库'}]},
+ {q:'遇到没见过的新机器，娃会？',opts:[
+  {t:'先看说明书，搞清原理',w:{c:2,t:1},tag:'说明书党'},
+  {t:'直接上手拆开看看',w:{h:2,c:2},tag:'手先动'},
+  {t:'问用过的人怎么弄',w:{f:1,c:1},tag:'借力型'},
+  {t:'算了，跟我没关系',w:{o:0,t:0},tag:'与我无关'}]},
+ {q:'同学或朋友难过时，娃通常怎么做？',opts:[
+  {t:'陪着，不说话',w:{f:2,t:0},tag:'安静陪伴'},
+  {t:'帮他想解决办法',w:{t:2,c:1},tag:'解决问题'},
+  {t:'陪他一起骂两句',w:{f:2,c:1},tag:'同仇敌忾'},
+  {t:'讲个笑话逗他',w:{f:1,c:1,h:1},tag:'气氛组'}]},
+ {q:'给娃买了个新东西（比如一把椅子），他会先看什么？',opts:[
+  {t:'说明书和注意事项',w:{c:1,t:2},tag:'规则派'},
+  {t:'直接装起来试试',w:{h:2},tag:'上手派'},
+  {t:'外观好不好看',w:{o:2,f:1},tag:'颜值派'},
+  {t:'别人怎么评价它',w:{f:2,t:1},tag:'参考派'}]},
+ {q:'娃最容易在什么地方走神？',opts:[
+  {t:'看窗外、看路上的人',w:{o:2},tag:'人间观察'},
+  {t:'想一个没有答案的问题',w:{t:2,c:1},tag:'脑内宇宙'},
+  {t:'在心里安排下一步干嘛',w:{t:1,h:1},tag:'规划控'},
+  {t:'回忆刚才说过的话',w:{f:2,t:1},tag:'复盘怪'}]},
+ {q:'娃房间里最乱的是哪一块？',opts:[
+  {t:'桌面，东西全摊开',w:{h:1,c:1},tag:'摊开干活'},
+  {t:'衣柜，永远找不到衣服',w:{o:1},tag:'找不到衣服'},
+  {t:'手机相册和收藏夹',w:{c:1,t:1},tag:'数字废墟'},
+  {t:'脑子（房间不乱）',w:{t:2},tag:'内耗选手'}]},
+ {q:'哪种「爽」最让娃上头？',opts:[
+  {t:'突然看懂了一件事',w:{t:2,c:1},tag:'顿悟党'},
+  {t:'亲手做出一个成品',w:{h:2},tag:'成果党'},
+  {t:'被人认真夸了一句',w:{f:2},tag:'反馈党'},
+  {t:'一个人待够了',w:{f:1,t:1},tag:'独处党'}]},
+ {q:'出去玩的时候，娃最在意什么？',opts:[
+  {t:'吃什么',w:{f:2,o:1},tag:'味觉派'},
+  {t:'拍照好不好看',w:{o:2,h:1},tag:'记录派'},
+  {t:'和谁聊了什么',w:{f:2},tag:'相遇派'},
+  {t:'路线和时间安排',w:{t:1,c:1,h:1},tag:'攻略党'}]},
+ {q:'娃熬夜最常因为什么？',opts:[
+  {t:'刷视频，一刷就停不下来',w:{c:1,o:1},tag:'信息流'},
+  {t:'做手工、画画、剪视频',w:{h:2,t:1},tag:'沉浸党'},
+  {t:'和人聊天',w:{f:2},tag:'话痨'},
+  {t:'想事情，睡不着',w:{t:2},tag:'深夜思考'}]},
+ {q:'遇到不会用的软件，娃会？',opts:[
+  {t:'乱点试试，总能试出来',w:{h:2,c:2},tag:'试错派'},
+  {t:'搜教程，一步步来',w:{c:1,t:2},tag:'教程党'},
+  {t:'问朋友怎么用',w:{f:2},tag:'求助派'},
+  {t:'换一个能用的软件',w:{c:0},tag:'绕路派'}]},
+ {q:'娃的零花钱多半花在哪儿？',opts:[
+  {t:'吃的',w:{f:2,o:1},tag:'口腹之欲'},
+  {t:'玩的和没试过的体验',w:{c:2,h:1},tag:'体验派'},
+  {t:'送人',w:{f:2},tag:'送礼党'},
+  {t:'攒着不花',w:{t:1},tag:'储蓄罐'}]},
+ {q:'一整天没人跟娃说话，他会？',opts:[
+  {t:'挺爽',w:{t:1},tag:'独处型'},
+  {t:'有点难受',w:{f:2},tag:'需要连接'},
+  {t:'自己找点事做',w:{h:2,c:1},tag:'自给自足'},
+  {t:'正常，无所谓',w:{o:1,f:1},tag:'随遇而安'}]},
+ {q:'娃最常被人夸哪一点？',opts:[
+  {t:'细心',w:{o:2},tag:'细节控'},
+  {t:'有想法',w:{c:2,t:1},tag:'点子多'},
+  {t:'手巧',w:{h:2},tag:'手艺人'},
+  {t:'好相处',w:{f:2},tag:'好相处'}]},
+ {q:'看到好看的东西，娃第一反应是？',opts:[
+  {t:'拍下来',w:{o:2,h:1},tag:'留住'},
+  {t:'想知道它是怎么做的',w:{c:2,t:1,h:1},tag:'拆原理'},
+  {t:'想分享给某个人',w:{f:2},tag:'分享欲'},
+  {t:'就那么静静看着',w:{o:1,f:1},tag:'静静看'}]},
+ {q:'娃记住一件事，主要靠什么？',opts:[
+  {t:'写下来',w:{t:1,o:1},tag:'记录派'},
+  {t:'讲给别人听一遍',w:{f:2,c:1},tag:'复述派'},
+  {t:'靠画面，脑子里有图',w:{o:2},tag:'画面记忆'},
+  {t:'靠当时的感觉',w:{f:2,t:1},tag:'感觉记忆'}]},
+ {q:'挑一个最像娃的词。',opts:[
+  {t:'灯泡：总在某个瞬间亮一下',w:{t:2,c:1},tag:'亮一下'},
+  {t:'螺丝刀：拆了就想装回去',w:{h:2,o:1},tag:'拆装'},
+  {t:'沙发：能躺就躺',w:{f:1},tag:'松弛'},
+  {t:'望远镜：总想看更远的地方',w:{c:2,t:1},tag:'远望'}]}
+];
+
+var BLANKS=INFO.concat(QS);
+var state={view:'intro',idx:0,answers:[],startTs:0,endTs:0,locked:false};
+var app=document.getElementById('app');
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+/* ===== 首页插画：灯泡 + 闹钟 ===== */
+var SCENE='<svg class="scene" viewBox="0 0 320 148" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+
+ '<g fill="#FFF3D4"><circle cx="150" cy="62" r="62"/></g>'+
+ '<g>'+
+   '<circle cx="150" cy="60" r="34" fill="#FFD05C" stroke="#22303A" stroke-width="2.5"/>'+
+   '<path d="M133 92 q17 12 34 0" fill="none" stroke="#22303A" stroke-width="2.5"/>'+
+   '<path d="M137 60 q6 -8 12 0 q6 8 12 0" fill="none" stroke="#22303A" stroke-width="2.5"/>'+
+   '<path d="M136 104 h28 l-2 9 h-24 z" fill="#C9D8D0" stroke="#22303A" stroke-width="2.5"/>'+
+   '<path d="M138 113 h24" stroke="#22303A" stroke-width="2"/>'+
+   '<path d="M150 12 v8 M108 24 l6 6 M192 24 l-6 6 M92 60 h8 M200 60 h-8" fill="none" stroke="#22303A" stroke-width="2.5"/>'+
+ '</g>'+
+ '<g>'+
+   '<circle cx="246" cy="96" r="26" fill="#FFFFFF" stroke="#22303A" stroke-width="2.5"/>'+
+   '<path d="M246 78 v18 h13" fill="none" stroke="#22303A" stroke-width="2.5"/>'+
+   '<path d="M228 122 h36 l-4 12 h-28 z" fill="#C9D8D0" stroke="#22303A" stroke-width="2.5"/>'+
+   '<circle cx="246" cy="96" r="3" fill="#22303A"/>'+
+ '</g>'+
+ '<g><path d="M250 40 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 z" fill="#FFD05C" stroke="#22303A" stroke-width="1.5"/>'+
+    '<path d="M212 22 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 z" fill="#FFB4C6" stroke="#22303A" stroke-width="1.5"/></g>'+
+ '<g>'+
+   '<path d="M36 128 q70 -12 140 0 q70 12 140 0" fill="none" stroke="#CFE6DB" stroke-width="2.5" stroke-dasharray="8 8"/>'+
+   '<path d="M46 118 V128 M96 120 V128 M150 122 V128 M204 120 V128 M254 118 V128" fill="none" stroke="#B7CDC3" stroke-width="2"/>'+
+ '</g>'+
+ '</svg>';
+
+/* ===== 首页 ===== */
+function renderIntro(){
+  state.view='intro';
+  app.innerHTML=
+  '<div class="intro">'+
+    '<div class="tagline">娃的开窍年龄 · 20 题</div>'+
+    SCENE+
+    '<p class="caption">同一把尺子上，能差出十五年</p>'+
+    '<p class="kicker">看看你家娃的开窍年龄</p>'+
+    '<h1>开窍年龄测试</h1>'+
+    '<p class="hook"><b>8 岁</b>还是<b>17 岁</b>？</p>'+
+    '<p class="lead">20 题全是生活小事，不考背书也不考算数，还不用孩子动笔——<b>娃怎么过日子，就藏着他几岁开窍。</b></p>'+
+    '<div class="flow">'+
+      '<div class="row"><span class="dot">1</span><span class="txt"><b>20 道题，3 分钟</b>前 3 题只问娃几岁、几月生、男孩女孩，不计分</span></div>'+
+      '<div class="row"><span class="dot">2</span><span class="txt"><b>题目全是生活题</b>爱好、习惯、反应，没有一道要娃背书或算数</span></div>'+
+      '<div class="row"><span class="dot">3</span><span class="txt"><b>测完给你一个年龄</b>还有开窍类型、那天发生了什么、三条建议</span></div>'+
+    '</div>'+
+    '<button class="btn primary" id="start">开始测</button>'+
+    '<p class="fine">纯娱乐小测试 · 答案只留在你手机上 · 不构成任何评价</p>'+
+  '</div>';
+  document.getElementById('start').addEventListener('click',function(){
+    state.idx=0;state.answers=[];state.startTs=Date.now();state.locked=false;renderQuiz();
+  });
+}
+
+/* ===== 答题 ===== */
+function renderQuiz(){
+  state.view='quiz';
+  var it=BLANKS[state.idx];
+  var pct=Math.round(state.idx/BLANKS.length*100);
+  var picked=state.answers[state.idx];
+
+  var html='<div class="qhead"><div class="top">'+
+    '<button class="back" id="back" '+(state.idx===0?'disabled':'')+'>‹</button>'+
+    '<span class="count">第 <b>'+(state.idx+1)+'</b> / '+BLANKS.length+' 题</span></div>'+
+    '<div class="pbar"><div class="fill" style="width:'+pct+'%"></div></div></div>';
+
+  html+='<div class="card">';
+  if(it.info){html+='<span class="kind">'+it.tag+'</span>';}
+  html+='<p class="qtext">'+it.q+'</p>';
+  if(it.info){html+='<p class="qhint">'+it.hint+'</p>';}
+
+  if(it.type==='ages'){
+    var odd=(it.opts.length%3===1)?it.opts.length-1:-1;
+    html+='<div class="grid3">'+it.opts.map(function(o,i){
+      var cs=(i===odd)?' style="grid-column:2"':'';
+      return '<button class="cell'+(picked===i?' sel':'')+'" data-opt="'+i+'"'+cs+'><span>'+o+'</span></button>';
+    }).join('')+'</div>';
+  }else if(it.type==='months'){
+    html+='<div class="grid3">'+it.opts.map(function(o,i){
+      return '<button class="cell'+(picked===i?' sel':'')+'" data-opt="'+i+'"><span>'+o+'</span></button>';
+    }).join('')+'</div>';
+  }else if(it.type==='gender'){
+    html+='<div class="grid3">'+it.opts.map(function(o,i){
+      return '<button class="cell'+(picked===i?' sel':'')+'" data-opt="'+i+'"><span>'+o+'</span></button>';
+    }).join('')+'</div>';
+  }else{
+    html+='<div class="opts">'+it.opts.map(function(o,i){
+      return '<button class="opt'+(picked===i?' sel':'')+'" data-opt="'+i+'"><span class="badge">'+'ABCD'[i]+'</span><span>'+esc(o.t)+'</span></button>';
+    }).join('')+'</div>';
+  }
+  html+='</div><p class="footnote">'+(it.info?'选好就自动进入下一题':'没有对错，选最像娃的那个')+'</p>';
+  app.innerHTML=html;
+
+  Array.prototype.forEach.call(app.querySelectorAll('[data-opt]'),function(el){
+    el.addEventListener('click',function(){
+      if(state.locked) return;
+      state.answers[state.idx]=Number(el.dataset.opt);
+      state.locked=true;
+      Array.prototype.forEach.call(app.querySelectorAll('[data-opt]'),function(e){e.classList.remove('sel');});
+      el.classList.add('sel');
+      setTimeout(function(){
+        state.locked=false;
+        if(state.idx+1<BLANKS.length){state.idx++;renderQuiz();window.scrollTo(0,0);}
+        else{state.endTs=Date.now();renderResult();window.scrollTo(0,0);}
+      },260);
+    });
+  });
+
+  if(state.idx>0){
+    document.getElementById('back').addEventListener('click',function(){
+      if(state.locked) return;
+      state.idx--;renderQuiz();window.scrollTo(0,0);
+    });
+  }
+}
+
+/* ===== 计算 ===== */
+function analyze(){
+  var s={o:0,c:0,h:0,f:0,t:0},tags=[];
+  QS.forEach(function(q,i){
+    var pick=state.answers[INFO.length+i];
+    var op=q.opts[pick]||q.opts[0];
+    Object.keys(op.w||{}).forEach(function(k){s[k]+=op.w[k];});
+    if(op.tag && tags.indexOf(op.tag)<0) tags.push(op.tag);
+  });
+  var total=s.o+s.c+s.h+s.f+s.t;
+  var pct={},fracs=[],sumPct=0;
+  TRAITS.forEach(function(tr){
+    var v= total? s[tr.key]/total*100 : 0;
+    pct[tr.key]=Math.floor(v);
+    sumPct+=pct[tr.key];
+    fracs.push({k:tr.key,f:v-pct[tr.key]});
+  });
+  if(total){
+    fracs.sort(function(a,b){return b.f-a.f;});
+    var left=100-sumPct;
+    for(var i=0;i<left;i++){ pct[fracs[i%5].k]++; }
+  }
+
+  var early=s.o*1.2+s.c*1.3+s.h*1.1;
+  var late=s.f*1.1+s.t*1.4;
+  var totalW=early+late||1;
+  var age=12+Math.round((late-early)/totalW*13);
+  age=Math.max(6,Math.min(20,age));
+
+  var maxKey='o',maxVal=-1;
+  TRAITS.forEach(function(tr){ if(s[tr.key]>maxVal){maxVal=s[tr.key];maxKey=tr.key;} });
+
+  var bucket=AGES[state.answers[0]||0];
+  var now=bucket.age;
+  if(age<=now){
+    var extra=Math.round((late-early)/totalW*6);
+    extra=Math.max(0,Math.min(2,extra));
+    age=now+1+extra;
+  }
+  if(age>20){ age=20; }
+  var gap=age-now;
+  var status='还有 '+gap+' 年';
+  var heroNote='娃现在 '+now+' 岁，测算的开窍点大约在 '+age+' 岁。早一点、晚一点都正常。';
+
+  var minKey='o',minVal=999;
+  TRAITS.forEach(function(tr){ if(pct[tr.key]<minVal){minVal=pct[tr.key];minKey=tr.key;} });
+
+  return {s:s,pct:pct,age:age,now:now,gap:gap,type:maxKey,bucket:bucket,status:status,heroNote:heroNote,
+          tags:tags.slice(0,8),min:minKey,max:maxKey,sec:Math.max(1,Math.round((state.endTs-state.startTs)/1000))};
+}
+
+var TIPMAP={
+ o:'每周让娃挑一件「今天注意到的小事」讲给别人听，练的是把看见的说清楚。',
+ c:'遇到不顺手的日常（不会用的东西、总出错的流程），让娃先问一句「它为什么这样设计」。',
+ h:'陪娃把一件只想过没做过的小事做出来，哪怕很粗糙——手会替脑子先懂。',
+ f:'和人聊完，陪娃猜一下对方当时的情绪，再找机会对照结果。',
+ t:'每天留十分钟把事情写下来，写的过程会逼他把线串起来。'
+};
+
+function zoneText(age){
+  if(age<=8) return {label:'早开窍',note:'开窍早的人最容易吃「我早就懂了」的亏，保持好奇比保持聪明重要。'};
+  if(age<=13) return {label:'正常节奏',note:'正常节奏的优势是稳，别拿别人的时间表来量自己。'};
+  if(age<=17) return {label:'偏晚一点',note:'晚开窍的人往往底子厚，别在比较里提前放弃。'};
+  return {label:'大器晚成',note:'娃的开窍会一次到位，不用急着证明自己。'};
+}
+
+/* ===== 结果 ===== */
+function renderResult(){
+  state.view='result';
+  var r=analyze();
+  var T=TYPES[r.type];
+  var tr=TRAITS.filter(function(x){return x.key===r.type})[0];
+  var z=zoneText(r.age);
+  var m=MONTHS[state.answers[1]||0];
+  var g=GENDERS[state.answers[2]||0];
+  var pos=Math.max(6,Math.min(94,(r.age-5+0.5)/16*100));
+  var timeText=r.sec<60?(r.sec+' 秒'):(Math.floor(r.sec/60)+' 分 '+(r.sec%60)+' 秒');
+
+  var html='<div class="res">';
+
+  html+='<div class="hero"><div class="halftone"></div>'+
+    '<div class="lb">娃的开窍年龄</div>'+
+    '<div class="num"><b>'+r.age+'</b><span>岁</span></div>'+
+    '<div class="zone">'+r.status+' · '+z.label+'</div>'+
+    '<p>'+r.heroNote+'</p></div>';
+
+  html+='<div class="panel"><h2 class="ptitle"><i></i><span>5—20 岁这条线，娃落在哪</span></h2>'+
+    '<p class="psub">同一把尺子上，越靠左说明娃越早想明白，越靠右越是后劲型。</p>'+
+    '<div class="line"><div class="track">'+
+      '<div class="dvd" style="left:25%"></div><div class="dvd" style="left:56.25%"></div><div class="dvd" style="left:81.25%"></div>'+
+      '<div class="mk" id="mk" style="left:5%"><span>'+r.age+' 岁</span><i></i></div>'+
+    '</div>'+
+    '<div class="labels">'+
+      '<span class="l1'+(r.age<=8?' on':'')+'">早开窍</span>'+
+      '<span class="l2'+(r.age>=9&&r.age<=13?' on':'')+'">正常节奏</span>'+
+      '<span class="l3'+(r.age>=14&&r.age<=17?' on':'')+'">偏晚</span>'+
+      '<span class="l4'+(r.age>=18?' on':'')+'">大器晚成</span>'+
+    '</div></div></div>';
+
+  html+='<div class="panel"><span class="typetag">'+T.name+' · '+tr.name+' '+r.pct[r.type]+'%</span>'+
+    '<p class="leadline">'+T.lead+'</p>'+
+    '<p class="story">'+T.story+'</p>'+
+    '<div class="odd">'+
+      '<div class="box"><span>娃的天赋</span><b>'+T.gift+'</b></div>'+
+      '<div class="box"><span>容易卡住的地方</span><b>'+T.stuck+'</b></div>'+
+    '</div></div>';
+
+  html+='<div class="panel"><h2 class="ptitle"><i></i><span>五个倾向，娃更靠哪边</span></h2>'+
+    '<p class="psub">这里的百分比是「你替娃选的生活里，哪种反应出现得最多」。</p><div class="dims">';
+  TRAITS.forEach(function(t){
+    var p=r.pct[t.key];
+    html+='<div class="dim"><div class="dimhead"><span>'+t.name+' · '+t.short+'</span><span class="pct">'+p+'%</span></div>'+
+      '<div class="dimtrack"><div class="dimfill" style="width:'+p+'%"></div></div></div>';
+  });
+  html+='</div></div>';
+
+  html+='<div class="panel"><h2 class="ptitle"><i></i><span>娃的标签墙</span></h2>'+
+    '<p class="psub">这 17 个选择拼出来的娃。</p><div class="tags">'+
+    r.tags.map(function(t){return '<span class="tg">'+t+'</span>';}).join('')+
+    '</div></div>';
+
+  html+='<div class="panel"><h2 class="ptitle"><i></i><span>三条可以马上用的建议</span></h2><div class="tips">'+
+    '<div class="tip"><span class="n">1</span><span class="c"><b>先用好娃的「'+TRAITS.filter(function(x){return x.key===r.max})[0].name+'」</b><p>'+T.tip+'</p></span></div>'+
+    '<div class="tip"><span class="n">2</span><span class="c"><b>补一点「'+TRAITS.filter(function(x){return x.key===r.min})[0].name+'」</b><p>'+TIPMAP[r.min]+'</p></span></div>'+
+    '<div class="tip"><span class="n">3</span><span class="c"><b>关于娃的时间表</b><p>'+z.note+'</p></span></div>'+
+    '</div></div>';
+
+  html+='<div class="panel profile"><h2 class="ptitle"><i></i><span>娃的开窍档案</span></h2>'+
+    '<div class="chips"><span class="chip">'+r.bucket.k+'</span><span class="chip">'+m.k+'出生</span><span class="chip">'+g+'</span></div>'+
+    '<p><b>'+m.k+'：</b>'+m.d+'。</p>'+
+    '<p><b>性别这一栏：</b>开窍不分男女，快慢也不分。这份结果是按你替娃做的 '+QS.length+' 个选择算出来的。</p>'+
+    '<p>答题用了 '+timeText+'，平均每题 '+Math.max(1,Math.round(r.sec/BLANKS.length))+' 秒。</p></div>';
+
+  html+='<div class="actions"><button class="btn primary" id="again">重新测一次</button>'+
+    '<button class="btn ghost mt" id="home">回到说明页</button></div>';
+  html+='<p class="fine">「开窍年龄」是把娃的日常选择换算出来的一个趣味数字，没有任何量表依据，也不代表真实的成长节奏；它总落在娃现在之后，早晚都正常，别拿它给孩子下定义。</p>';
+  html+='</div>';
+
+  app.innerHTML=html;
+
+  var mk=document.getElementById('mk');
+  if(mk){ setTimeout(function(){ mk.style.left=pos+'%'; },80); }
+
+  document.getElementById('again').addEventListener('click',function(){
+    state.idx=0;state.answers=[];state.startTs=Date.now();state.locked=false;renderQuiz();window.scrollTo(0,0);
+  });
+  document.getElementById('home').addEventListener('click',function(){renderIntro();window.scrollTo(0,0);});
+}
+
+renderIntro();
+</script>
+</body>
+</html>
